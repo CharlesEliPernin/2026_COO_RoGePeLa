@@ -3,15 +3,14 @@
 ## Membres du groupe
 
 Liste des membres du projet :
-- Prenom Nom adresse@etu.univ-lorraine
-- Prenom Nom adresse@etu.univ-lorraine
-- Prenom Nom adresse@etu.univ-lorraine
-- Prenom Nom adresse@etu.univ-lorraine
+- Charles-Eli Pernin charles-eli.pernin2@etu.univ-lorraine
+- Loïc Gehin loic.gehin6@etu.univ-lorraine
+- Valentin Rohr adresse@etu.univ-lorraine
+- Kyliann Lanois adresse@etu.univ-lorraine
 
 Liste des adresses mail
-adresse@etu.univ-lorraine
-adresse@etu.univ-lorraine
-adresse@etu.univ-lorraine
+charles-eli.pernin2@gmail.com
+loicxgehin@gmail.com
 adresse@etu.univ-lorraine
 
 ## Etat du projet
