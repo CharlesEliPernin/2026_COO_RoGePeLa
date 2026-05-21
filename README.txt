@@ -11,6 +11,7 @@ Liste des membres du projet :
 Liste des adresses mail
 charles-eli.pernin2@gmail.com
 loicxgehin@gmail.com
+kyliann.lanois3@etu.univ-lorraine
 adresse@etu.univ-lorraine
 
 ## Etat du projet
