@@ -1,0 +1,6 @@
+- Monstre qui pop au début que tu dois esquiver (qui dorment)
+- Une sortie qui te fais changer de map
+- Les monstres peuvent se déplacer
+- Un systeme de vie si on se retrouve au contact d'un monstre il en perd
+- Compétences (par exemple tout les 15 tours on peut traverser un mur (sauf les bordures extérieurs,
+  invisible et on passe a cote des monstres sans prendre de dégats, heal)
