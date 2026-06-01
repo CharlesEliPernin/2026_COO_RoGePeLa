@@ -1,0 +1,6 @@
+ITERATION 1
+
+choix:
+- 1.1 Création d'un labyrinthe par défaut
+- 1.2 collision avec les murs
+- 2.1 Génération de monstres immobiles

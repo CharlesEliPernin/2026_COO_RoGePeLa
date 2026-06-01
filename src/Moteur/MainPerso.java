@@ -15,7 +15,7 @@ public class MainPerso {
 
         MoteurGraphique mg = new MoteurGraphique(jeu, dessin);
 
-        mg.lancerJeu(400,400);
+        mg.lancerJeu(1000,700);
 
         System.out.println("Fin du Jeu - appuyer sur entree");
         Scanner sc=new Scanner(System.in);
