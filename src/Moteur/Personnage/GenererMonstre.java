@@ -27,9 +27,9 @@ public class GenererMonstre {
             }
             Couple c1= new Couple(x1,y1);
             Couple c2= new Couple(x2,y2);
+            Monstre monstre=new Monstre(c1,c2);
+            elements.ajouterElement(monstre);
         }
-        Monstre monstre=new Monstre(c1,c2);
-        elements.ajouterElement(monstre);
         return elements;
     }
 }
