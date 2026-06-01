@@ -33,9 +33,9 @@ public class PanelDessin extends JPanel {
 	 * Panel associe. Les images stockent le dessin et on demande au panel la
 	 * mise a jour quand le dessin est fini
 	 * 
-	 * @param width
+	 * @param x
 	 *            largeur de l'image
-	 * @param height
+	 * @param y
 	 *            hauteur de l'image
 	 */
 	public PanelDessin(int x, int y, DessinJeu affiche) {
