@@ -6,7 +6,8 @@ public class Deplacement {
         boolean possible = true;
         for (Element elt : elements.getElements()){
             // Si on est dans l'element alors le deplacement est pas possible et on le met a "non est dandans" soit false
-            possible = !elt.estDedans(x,y);
+
+            possible = possible && !elt.estDedans(x,y);
         }
 
         return possible;

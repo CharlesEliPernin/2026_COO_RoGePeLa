@@ -8,7 +8,7 @@ public class Personnage {
 
     public Personnage(){
         this.x = 500;
-        this.y = 350;
+        this.y = 360;
     }
 
     public void deplacer(Commande c, ListeElements elements){

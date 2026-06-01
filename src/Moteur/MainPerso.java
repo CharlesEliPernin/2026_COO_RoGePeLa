@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class MainPerso {
     public static final int width = 1000;
-    public static final int height = 700;
+    public static final int height = 720;
 
     public static void main(String[] args) throws InterruptedException {
 
