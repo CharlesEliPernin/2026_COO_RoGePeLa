@@ -1,7 +1,7 @@
 package Moteur.Personnage;
 
 /**
- * mur
+ * Classe Mur, permet de definir l'objet mur
  */
 public class Mur extends Element{
 
