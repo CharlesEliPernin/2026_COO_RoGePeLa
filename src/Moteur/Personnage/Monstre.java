@@ -16,15 +16,9 @@ public class Monstre extends Element{
      * constructeur
      * @param c1 1er couple de coordonnees
      * @param c2 2eme couple de coordonnees
-     * @param degats nombre de degats que le monstre peut infliger
-     * @param vie nombre de vie que le monstre peut avoir
-     * @param vitesse vitesse du monstre
      */
-    public Monstre(Couple c1, Couple c2,int degats, int vie, int vitesse){
+    public Monstre(Couple c1, Couple c2){
         super(c1,c2);
-        this.degats = degats;
-        this.vie = vie;
-        this.vitesse = vitesse;
     }
 
 

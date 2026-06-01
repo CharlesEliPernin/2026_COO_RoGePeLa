@@ -9,7 +9,7 @@ import java.util.Scanner;
 
 public class MainPerso {
     public static final int WIDTH = 1000;
-    public static final int HEIGH = 700;
+    public static final int HEIGHT = 700;
 
     public static void main(String[] args) throws InterruptedException {
 
@@ -18,7 +18,7 @@ public class MainPerso {
 
         MoteurGraphique mg = new MoteurGraphique(jeu, dessin);
 
-        mg.lancerJeu(MainPerso.WIDTH,MainPerso.HEIGH);
+        mg.lancerJeu(MainPerso.WIDTH,MainPerso.HEIGHT);
 
         System.out.println("Fin du Jeu - appuyer sur entree");
         Scanner sc=new Scanner(System.in);
