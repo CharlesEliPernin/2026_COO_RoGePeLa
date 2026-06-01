@@ -21,11 +21,11 @@ public class GenererMonstre {
         for (int i = 0; i < nbMonstre; i++) {
             while (!possible) {
                 //place aléatoirement le monstre
-                x1 = (int) (Math.random() * MainPerso.WIDTH);
-                y1 = (int) (Math.random() * MainPerso.HEIGHT);
+                x1 = (int) (Math.random() * MainPerso.WIDTH-60);
+                y1 = (int) (Math.random() * MainPerso.HEIGHT-60);
                 //monstre de taille 80
-                x2 = x1 + 80;
-                y2 = y1 + 80;
+                x2 = x1 + 40;
+                y2 = y1 + 40;
                 possible = Deplacement.deplacementPossible(x1, y1, totalElements);
                 if (possible) possible = Deplacement.deplacementPossible(x2, y2, totalElements);
             }
