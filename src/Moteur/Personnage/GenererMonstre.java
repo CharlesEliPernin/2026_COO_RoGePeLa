@@ -25,9 +25,9 @@ public class GenererMonstre {
                 possible = Deplacement.deplacementPossible(x1, y1, elements);
                 if (possible) possible = Deplacement.deplacementPossible(x2, y2, elements);
             }
+            Couple c1= new Couple(x1,y1);
+            Couple c2= new Couple(x2,y2);
         }
-        Couple c1= new Couple(x1,y1);
-        Couple c2= new Couple(x2,y2);
         Monstre monstre=new Monstre(c1,c2);
         elements.ajouterElement(monstre);
         return elements;
