@@ -8,8 +8,8 @@ import Moteur.moteurJeu.MoteurGraphique;
 import java.util.Scanner;
 
 public class MainPerso {
-    public static final int width = 1000;
-    public static final int height = 700;
+    public static final int WIDTH = 1000;
+    public static final int HEIGH = 700;
 
     public static void main(String[] args) throws InterruptedException {
 
@@ -18,7 +18,7 @@ public class MainPerso {
 
         MoteurGraphique mg = new MoteurGraphique(jeu, dessin);
 
-        mg.lancerJeu(MainPerso.width,MainPerso.height);
+        mg.lancerJeu(MainPerso.WIDTH,MainPerso.HEIGH);
 
         System.out.println("Fin du Jeu - appuyer sur entree");
         Scanner sc=new Scanner(System.in);
