@@ -11,14 +11,14 @@ public class Personnage {
         this.y = 350;
     }
     public void deplacer(Commande c){
-        if(c.droite && this.x+10 < 980){
-            x+=10;
-        } else if(c.gauche && this.x-10>0){
-            x-=10;
-        } else if (c.haut && this.y-10 > 0){
-            y-=10;
-        } else if (c.bas && this.y+10 < 680){
-            y+=10;
+        if(c.droite && this.x+20 < 980){
+            x+=20;
+        } else if(c.gauche && this.x-20>0){
+            x-=20;
+        } else if (c.haut && this.y-20 > 0){
+            y-=20;
+        } else if (c.bas && this.y+20 < 680){
+            y+=20;
         }
     }
 
