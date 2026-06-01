@@ -10,16 +10,27 @@ public class Personnage {
         this.x = 500;
         this.y = 350;
     }
-    public void deplacer(Commande c){
-        if(c.droite && this.x+20 < 980){
-            x+=20;
-        } else if(c.gauche && this.x-20>0){
-            x-=20;
-        } else if (c.haut && this.y-20 > 0){
-            y-=20;
-        } else if (c.bas && this.y+20 < 680){
-            y+=20;
+
+    public void deplacer(Commande c, ListeElements elements){
+        int xSuivant = x;
+        int ySuivant = y;
+
+        if(c.droite){
+            xSuivant+=20;
+        } else if(c.gauche){
+            xSuivant-=20;
+        } else if (c.haut){
+            ySuivant-=20;
+        } else if (c.bas){
+            ySuivant+=20;
         }
+
+        if (Deplacement.deplacementPossible(xSuivant, ySuivant, elements)){
+            x = xSuivant;
+            y = ySuivant;
+        }
+
+
     }
 
     public int getX() {
