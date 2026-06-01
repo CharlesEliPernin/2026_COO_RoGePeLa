@@ -6,12 +6,11 @@ package Moteur.Personnage;
 public class Monstre extends Element{
     /**
      * attributs du monstre:
-     * degats, vie, vitesse, taille
+     * degats, vie, vitesse
      */
     private int degats;
     private int vie;
     private int vitesse;
-    private int taille;
 
     /**
      * constructeur
@@ -20,14 +19,12 @@ public class Monstre extends Element{
      * @param degats nombre de degats que le monstre peut infliger
      * @param vie nombre de vie que le monstre peut avoir
      * @param vitesse vitesse du monstre
-     * @param taille taille du monstre
      */
-    public Monstre(Couple c1, Couple c2,int degats, int vie, int vitesse, int taille){
+    public Monstre(Couple c1, Couple c2,int degats, int vie, int vitesse){
         super(c1,c2);
         this.degats = degats;
         this.vie = vie;
         this.vitesse = vitesse;
-        this.taille = taille;
     }
 
 
@@ -55,11 +52,4 @@ public class Monstre extends Element{
         return vitesse;
     }
 
-    /**
-     * getter taille
-     * @return taille du monstre
-     */
-    public int getTaille() {
-        return taille;
-    }
 }
