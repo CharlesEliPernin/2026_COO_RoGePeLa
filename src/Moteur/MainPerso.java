@@ -16,6 +16,7 @@ public class MainPerso {
         JeuPerso jeu = new JeuPerso();
         DessinPerso dessin = new DessinPerso(jeu);
 
+
         MoteurGraphique mg = new MoteurGraphique(jeu, dessin);
 
         mg.lancerJeu(MainPerso.WIDTH,MainPerso.HEIGHT);
