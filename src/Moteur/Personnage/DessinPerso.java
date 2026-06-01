@@ -1,0 +1,51 @@
+package Moteur.Personnage;
+
+import Moteur.arkanoidJeu.ArkanoidJeu;
+import Moteur.arkanoidJeu.modele.Balle;
+import Moteur.arkanoidJeu.modele.Raquette;
+import Moteur.moteurJeu.DessinJeu;
+
+import java.awt.*;
+import java.awt.image.BufferedImage;
+
+import javax.swing.JPanel;
+
+public class DessinPerso implements DessinJeu {
+    public static final int TAILLE = 20;
+
+    JeuPerso jeu;
+
+    /**
+     * constructeur d'un dessin
+     *
+     * @param j
+     *            jeu que l'on souhaite dessiner a chaque iteration
+     */
+    public DessinPerso(JeuPerso j) {
+        this.jeu = j;
+    }
+
+    @Override
+    /**
+     * methode dessiner appelee par le moteur de jeu
+     *
+     * @param image
+     *            image dans laquelle dessiner, cette image est fournie par le
+     *            moteur
+     */
+    public void dessiner(BufferedImage image) {
+        // recupere un objet graphics sur l'image
+        // c'est l'equivalent d'un crayon avec lequel on peut dessiner
+        Graphics2D g = (Graphics2D) image.getGraphics();
+
+        // dessine l'image a afficher avec les primitives de graphics2D
+
+        // dessine la balle
+        g.setColor(Color.blue);
+        Personnage perso = jeu.getPerso();
+        g.fillOval(perso.getX(), perso.getY() , TAILLE, TAILLE);
+
+        g.dispose();
+    }
+
+}
