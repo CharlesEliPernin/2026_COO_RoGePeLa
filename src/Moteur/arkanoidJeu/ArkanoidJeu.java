@@ -1,11 +1,11 @@
 package Moteur.arkanoidJeu;
 
-import arkanoidJeu.modele.Balle;
-import arkanoidJeu.modele.Plateau;
-import arkanoidJeu.modele.Raquette;
-import moteurJeu.Commande;
-import moteurJeu.Jeu;
 
+import Moteur.moteurJeu.Commande;
+import Moteur.moteurJeu.Jeu;
+import Moteur.arkanoidJeu.modele.Balle;
+import Moteur.arkanoidJeu.modele.Raquette;
+import Moteur.arkanoidJeu.modele.Plateau;
 /**
  * exemple utilisation de la libraire propose un jeu arkanoid
  * 

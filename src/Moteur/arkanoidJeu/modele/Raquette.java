@@ -1,6 +1,6 @@
 package Moteur.arkanoidJeu.modele;
 
-import moteurJeu.Commande;
+import Moteur.moteurJeu.Commande;
 
 public class Raquette {
 

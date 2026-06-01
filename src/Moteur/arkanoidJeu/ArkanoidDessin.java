@@ -1,12 +1,15 @@
 package Moteur.arkanoidJeu;
 
+import Moteur.arkanoidJeu.modele.Balle;
+import Moteur.arkanoidJeu.modele.Raquette;
+import Moteur.arkanoidJeu.modele.Plateau;
+import Moteur.moteurJeu.DessinJeu;
+
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
-import arkanoidJeu.modele.Balle;
-import arkanoidJeu.modele.Raquette;
-import moteurJeu.DessinJeu;
+
 
 public class ArkanoidDessin implements DessinJeu {
 

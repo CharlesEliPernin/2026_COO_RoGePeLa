@@ -2,9 +2,9 @@ package Moteur;
 
 import java.util.Scanner;
 
-import arkanoidJeu.ArkanoidDessin;
-import arkanoidJeu.ArkanoidJeu;
-import moteurJeu.MoteurGraphique;
+import Moteur.arkanoidJeu.ArkanoidDessin;
+import Moteur.arkanoidJeu.ArkanoidJeu;
+import Moteur.moteurJeu.MoteurGraphique;
 
 public class MainArkanoid {
 
