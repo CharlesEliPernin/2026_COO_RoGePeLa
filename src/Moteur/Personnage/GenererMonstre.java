@@ -12,18 +12,22 @@ public class GenererMonstre {
      * @param nbMonstre nombre de monstre a generer
      * @return liste des monstre generer
      */
-    public ListeElements genererMonstre(int nbMonstre){
+    public static ListeElements genererMonstre(int nbMonstre, ListeElements totalElements){
         ListeElements elements = new ListeElements();
+        //position des 2 couples situant le monstre
         int x1=0,y1=0,x2=0,y2=0;
+        //verifier si le placement est possible
         boolean possible = false;
         for (int i = 0; i < nbMonstre; i++) {
             while (!possible) {
+                //place aléatoirement le monstre
                 x1 = (int) (Math.random() * MainPerso.WIDTH);
                 y1 = (int) (Math.random() * MainPerso.HEIGHT);
+                //monstre de taille 80
                 x2 = x1 + 80;
                 y2 = y1 + 80;
-                possible = Deplacement.deplacementPossible(x1, y1, elements);
-                if (possible) possible = Deplacement.deplacementPossible(x2, y2, elements);
+                possible = Deplacement.deplacementPossible(x1, y1, totalElements);
+                if (possible) possible = Deplacement.deplacementPossible(x2, y2, totalElements);
             }
             Couple c1= new Couple(x1,y1);
             Couple c2= new Couple(x2,y2);
