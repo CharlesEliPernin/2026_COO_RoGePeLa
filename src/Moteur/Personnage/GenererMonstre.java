@@ -33,6 +33,7 @@ public class GenererMonstre {
             Couple c2= new Couple(x2,y2);
             Monstre monstre=new Monstre(c1,c2);
             elements.ajouterElement(monstre);
+            totalElements.ajouterElement(monstre);
         }
         return elements;
     }
