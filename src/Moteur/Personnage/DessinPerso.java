@@ -45,6 +45,11 @@ public class DessinPerso implements DessinJeu {
         Personnage perso = jeu.getPerso();
         g.fillOval(perso.getX(), perso.getY() , TAILLE, TAILLE);
 
+        g.setColor(Color.BLACK);
+        for (Element elt : jeu.getMurs().getElements()){
+            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+        }
+
         g.dispose();
     }
 

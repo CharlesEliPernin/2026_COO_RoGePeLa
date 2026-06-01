@@ -7,17 +7,17 @@ import java.util.ArrayList;
 
 public class GenererMurs {
 
-    public static ArrayList<Element> genererLimite(){
-        ArrayList<Element> elements = new ArrayList<>();
-        Mur lHaut = new Mur(new Couple(0,0),new Couple(MainPerso.width,10));
-        Mur lDroit = new Mur(new Couple(MainPerso.width-10,0),new Couple(MainPerso.width,MainPerso.height));
-        Mur lGauche = new Mur(new Couple(0,0),new Couple(10,MainPerso.height));
-        Mur lBas = new Mur(new Couple(0,MainPerso.height-10),new Couple(MainPerso.width,MainPerso.height));
+    public static ListeElements genererLimite(){
+        ListeElements elements = new ListeElements();
+        Mur lHaut = new Mur(new Couple(0,0),new Couple(MainPerso.width,20));
+        Mur lDroit = new Mur(new Couple(MainPerso.width-20,0),new Couple(MainPerso.width,MainPerso.height));
+        Mur lGauche = new Mur(new Couple(0,0),new Couple(20,MainPerso.height));
+        Mur lBas = new Mur(new Couple(0,MainPerso.height-20),new Couple(MainPerso.width,MainPerso.height));
 
-        elements.add(lHaut);
-        elements.add(lDroit);
-        elements.add(lGauche);
-        elements.add(lBas);
+        elements.ajouterElement(lHaut);
+        elements.ajouterElement(lDroit);
+        elements.ajouterElement(lGauche);
+        elements.ajouterElement(lBas);
         return elements;
 
 

@@ -10,6 +10,9 @@ public class ListeElements {
      * liste d'elements divers (murs, monstres, etc)
      */
     private ArrayList<Element> elements;
+    public ListeElements(){
+        this.elements = new ArrayList<Element>();
+    }
 
     /**
      * ajoute un element a la liste
