@@ -7,10 +7,10 @@ public class Deplacement {
      * sans entrer en collision avec les obstacles
      * @param x position X actuelle
      * @param y position Y actuelle
-     * @param largeur largeur de l'entité
-     * @param hauteur hauteur de l'entité
      * @param elements liste des obstacles
      * @param direction direction du déplacement ("droite", "gauche", "haut", "bas")
+     * @param largeur largeur de l'entité
+     * @param hauteur hauteur de l'entité
      * @return nombre de pixels qu'on peut avancer au maximum
      */
     public static int deplacementPossible(int x, int y, ListeElements elements, String direction, int largeur, int hauteur) {

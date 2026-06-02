@@ -9,15 +9,17 @@ public class JeuPerso implements Jeu {
     private Personnage perso;
     private ListeElements murs;
     private ListeElements monstres;
+    private ListeElements all;
 
     public JeuPerso(){
-        this.murs = GenererMurs.genererLimite();
         this.perso = new Personnage();
-        this.monstres = GenererMonstre.genererMonstre2(3,murs,perso);
+        this.murs = GenererMurs.genererLimite();
+        this.monstres = GenererMonstre.genererMonstre2(40,murs,perso);
+        this.all = ListeElements.concat(monstres,murs);
     }
 
     public void evoluer(Commande c){
-        perso.deplacer(c, murs);
+        perso.deplacer(c, all);
     }
 
     public boolean etreFini(){
