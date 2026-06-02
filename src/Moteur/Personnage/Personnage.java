@@ -5,7 +5,7 @@ import Moteur.moteurJeu.Commande;
 /**
  * Classe personnage qui gère les coordonnées et déplacements du personnage
  */
-public class Personnage extends Element{
+public class Personnage extends Vivant{
     public static final Couple INITIAL = new Couple(500,360);
     private Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
     public static final int TAILLE_PERSO = 20;
@@ -16,7 +16,7 @@ public class Personnage extends Element{
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
-        super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO));
+        super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO),5,1);
         this.vie = 5;
     }
 
@@ -43,32 +43,16 @@ public class Personnage extends Element{
         }
     }
 
-
-    public void subirDegat(){
-        this.vie -= 1;
-        if(this.vie < 0){
-            this.vie = 0;
-        }
-    }
-
-
-    /**
-     * Getteur
-     * @return x
-     */
-    public int getX() {
+    public int getX(){
         return this.positionPerso.getX();
     }
-
-    /**
-     * Getteur
-     * @return y
-     */
-    public int getY() {
+    public int getY(){
         return this.positionPerso.getY();
     }
 
-    public int getVie() {
-        return this.vie;
-    }
+
+
+
+
+
 }
