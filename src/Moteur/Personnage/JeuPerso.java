@@ -9,13 +9,16 @@ public class JeuPerso implements Jeu {
     private Personnage perso;
     private ListeElements murs;
     private ListeElements monstres;
+    private ListeElements casesPieges;
     private ListeElements all;
 
     public JeuPerso(){
         this.perso = new Personnage();
-        this.murs = Mur.genererLimite();
-        this.monstres = Monstre.genererMonstre(40,murs,perso);
+        this.murs = GenererMurs.genererLimite();
+        this.monstres = GenererMonstre.genererMonstre(40,murs,perso);
+        this.casesPieges = GenererCasePiege.genererCasePiege(20,ListeElements.concat(monstres,murs),perso);
         this.all = ListeElements.concat(monstres,murs);
+        this.all = ListeElements.concat(all,casesPieges);
     }
 
     public void evoluer(Commande c){
@@ -34,5 +37,9 @@ public class JeuPerso implements Jeu {
 
     public ListeElements getMonstres() {
         return monstres;
+    }
+
+    public ListeElements getCasesPieges() {
+        return casesPieges;
     }
 }

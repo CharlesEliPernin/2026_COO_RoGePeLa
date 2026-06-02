@@ -1,5 +1,7 @@
 package Moteur.Personnage;
 
+import Moteur.MainPerso;
+
 public class CasePiegee extends Element{
 
     private Boolean active;
@@ -21,6 +23,8 @@ public class CasePiegee extends Element{
     public boolean getActive(){
         return this.active;
     }
+
+
 
 
 }

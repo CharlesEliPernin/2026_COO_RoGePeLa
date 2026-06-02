@@ -58,6 +58,19 @@ public class DessinPerso implements DessinJeu {
             g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
         }
 
+        //dessine les cases piégées
+        for (Element elt : jeu.getCasesPieges().getElements()){
+            if (((CasePiegee)elt).getActive()){
+                g.setColor(new Color(122,90,26));
+                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+            } else {
+                g.setColor(new Color(255,204,100));
+                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+            }
+
+
+        }
+
         //affichage
         g.dispose();
     }

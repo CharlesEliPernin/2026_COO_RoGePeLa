@@ -5,7 +5,8 @@ public class Contact {
         if (elt instanceof CasePiegee){
             CasePiegee casePiegee = (CasePiegee) elt;
             if(casePiegee.getActive()){
-                j.
+                j.subirDegat();
+                casePiegee.activer();
             }
         }
 
