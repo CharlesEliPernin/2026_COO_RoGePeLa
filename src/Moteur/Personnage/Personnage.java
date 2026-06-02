@@ -17,8 +17,8 @@ public class Personnage extends Element{
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
-        this.vie = 5;
         super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO[0],360+TAILLE_PERSO[1]));
+        this.vie = 5;
     }
 
     /**
@@ -58,5 +58,12 @@ public class Personnage extends Element{
      */
     public int getY() {
         return this.positionPerso.getY();
+    }
+
+    public void subirDegat(){
+        this.vie -= 1;
+        if(this.vie < 0){
+            this.vie = 0;
+        }
     }
 }

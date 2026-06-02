@@ -10,8 +10,8 @@ public class CasePiegee extends Element{
      * @param couple2
      */
     public CasePiegee(Couple couple1, Couple couple2) {
-        this.active = true;
         super(couple1, couple2);
+        this.active = true;
     }
 
     public void activer(){
