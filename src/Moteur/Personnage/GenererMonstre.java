@@ -23,14 +23,15 @@ public class GenererMonstre {
         for (int i = 0; i < nbMonstre; i++) {
             while (!possible) {
                 //place aléatoirement le monstre
-                x1 = (int) (Math.random() * MainPerso.WIDTH-60);
-                y1 = (int) (Math.random() * MainPerso.HEIGHT-60);
-                //monstre de taille 40
-                x2 = x1 + 40;
-                y2 = y1 + 40;
-                /**
-                possible = Deplacement.deplacementPossible(x1, y1, totalElements,);
-                if (possible) possible = Deplacement.deplacementPossible(x2, y2, totalElements,40);
+                x1 = (int) (Math.random() * MainPerso.WIDTH-Monstre.TAILLE_MONSTRE[0]);
+                y1 = (int) (Math.random() * MainPerso.HEIGHT-Monstre.TAILLE_MONSTRE[1]);
+                x2 = x1 + Monstre.TAILLE_MONSTRE[0];
+                y2 = y1 + Monstre.TAILLE_MONSTRE[1];
+
+                for (Element elt : totalElements.getElements()) {
+                    possible = elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]);
+                    if (possible) possible = elt.estDedans(x2, y2, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]);
+                }
             }
             c1.setX(x1);
             c1.setY(y1);
@@ -39,9 +40,7 @@ public class GenererMonstre {
             Monstre monstre=new Monstre(c1,c2);
             elements.ajouterElement(monstre);
             totalElements.ajouterElement(monstre);
-                 **/
             }
-        }
         return elements;
     }
 }

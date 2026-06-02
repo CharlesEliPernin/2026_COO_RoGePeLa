@@ -4,6 +4,8 @@ package Moteur.Personnage;
  * monstre
  */
 public class Monstre extends Element{
+
+    public static int[] TAILLE_MONSTRE = {40,40} ;
     /**
      * attributs du monstre:
      * degats, vie, vitesse
