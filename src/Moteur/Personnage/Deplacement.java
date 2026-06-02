@@ -13,7 +13,9 @@ public class Deplacement {
      * @param hauteur hauteur de l'entité
      * @return nombre de pixels qu'on peut avancer au maximum
      */
-    public static int deplacementPossible(int x, int y, ListeElements elements, String direction, int largeur, int hauteur) {
+    public static int deplacementPossible(Personnage p, ListeElements elements, String direction, int largeur, int hauteur) {
+        int x = p.getX();
+        int y = p.getY();
         int distanceMax = largeur;
         switch (direction) {
             case "droite":
@@ -25,6 +27,7 @@ public class Deplacement {
                                 distanceMax = i - 1;
                                 break;
                             }
+                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -39,6 +42,7 @@ public class Deplacement {
                                 distanceMax = i - 1;
                                 break;
                             }
+                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -53,6 +57,7 @@ public class Deplacement {
                                 distanceMax = i - 1;
                                 break;
                             }
+                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -67,6 +72,7 @@ public class Deplacement {
                                 distanceMax = i - 1;
                                 break;
                             }
+                            Contact.contact(elt, p);
                         }
                     }
                 }

@@ -64,7 +64,7 @@ public class Monstre extends Element{
             Monstre m = new Monstre(new Couple(x1,y1),new Couple(x2,y2));
             elements.ajouterElement(m);
             elements2.ajouterElement(m);
-            System.out.println(x1 + " " + y1 + " " + x2 + " " + y2);
+
 
         }
 

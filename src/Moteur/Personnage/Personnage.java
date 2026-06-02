@@ -32,13 +32,13 @@ public class Personnage extends Element{
     public void deplacer(Commande c, ListeElements elements){
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"droite",TAILLE,TAILLE));
+            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this,elements,"droite",TAILLE,TAILLE));
         } else if(c.gauche){
-            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"gauche",TAILLE,TAILLE));
+            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this,elements,"gauche",TAILLE,TAILLE));
         } else if (c.haut){
-            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"haut",TAILLE,TAILLE));
+            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE,TAILLE));
         } else if (c.bas){
-            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"bas",TAILLE,TAILLE));
+            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE,TAILLE));
 
         }
     }

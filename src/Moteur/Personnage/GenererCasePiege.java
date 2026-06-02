@@ -3,7 +3,7 @@ package Moteur.Personnage;
 import Moteur.MainPerso;
 
 public class GenererCasePiege {
-    public static ListeElements genererCasePiege(int nbMonstre,ListeElements totalElements,Element perso) {
+    public static ListeElements genererCasePiege(int nbCases,ListeElements totalElements,Element perso) {
         ListeElements elements = new ListeElements();
 
         ListeElements elements2 = new ListeElements();
@@ -13,13 +13,13 @@ public class GenererCasePiege {
         }
         elements2.ajouterElement(perso);
         boolean possible = false;
-        for (int i = 0; i < nbMonstre; i++) {
+        for (int i = 0; i < nbCases; i++) {
             possible = false;
             int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
             while (!possible) {
                 possible = true;
-                x1 = (int) (Math.random() * (MainPerso.WIDTH - Monstre.TAILLE_MONSTRE[0]));
-                y1 = (int) (Math.random() * (MainPerso.HEIGHT - Monstre.TAILLE_MONSTRE[1]));
+                x1 = (int) (Math.random() * (MainPerso.WIDTH - 20));
+                y1 = (int) (Math.random() * (MainPerso.HEIGHT - 20));
                 x2 = x1 + 20;
                 y2 = y1 + 20;
 
@@ -34,7 +34,7 @@ public class GenererCasePiege {
             CasePiegee casePiegee = new CasePiegee(new Couple(x1, y1), new Couple(x2, y2));
                 elements.ajouterElement(casePiegee);
                 elements2.ajouterElement(casePiegee);
-                System.out.println(x1 + " " + y1 + " " + x2 + " " + y2);
+
 
         }
         return elements;
