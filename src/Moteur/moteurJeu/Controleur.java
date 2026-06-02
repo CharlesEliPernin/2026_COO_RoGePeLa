@@ -70,7 +70,7 @@ public class Controleur implements KeyListener {
 			break;
 		}
 
-	}
+    }
 
 	@Override
 	/**
