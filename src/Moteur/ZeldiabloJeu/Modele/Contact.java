@@ -2,12 +2,20 @@ package Moteur.ZeldiabloJeu.Modele;
 
 public class Contact {
     public static void contact(Element elt, Personnage j){
-
-        if (elt instanceof CasePiegee){
-            CasePiegee casePiegee = (CasePiegee) elt;
+        System.out.println("A");
+        if (elt instanceof CasePiegee casePiegee){
             if(casePiegee.getActive()){
-                j.subirDegat();
+                j.subirDegat(1);
                 casePiegee.activer();
+            }
+        }else if (elt instanceof Monstre monstre){
+            System.out.println("B");
+            if(monstre.estVivant()){
+                j.subirDegat(monstre.getDegats());
+                monstre.subirDegat(j.getDegats());
+                if(!monstre.estVivant()){
+                    monstre.setTraversable(true);
+                }
             }
         }
 

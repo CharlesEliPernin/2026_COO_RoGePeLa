@@ -50,8 +50,11 @@ public class DessinPerso implements DessinJeu {
         //dessine les monstres
         g.setColor(Color.RED);
         for (Element elt : jeu.getMonstres().getElements()) {
-            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
-            g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
+            if(((Monstre)elt).estVivant()){
+                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
+                g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
+            }
+
         }
 
         //dessine les cases piégées

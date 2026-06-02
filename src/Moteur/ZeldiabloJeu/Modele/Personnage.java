@@ -16,8 +16,7 @@ public class Personnage extends Vivant{
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
-        super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO),5,1);
-        this.vie = 5;
+        super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO),5,3);
     }
 
 
