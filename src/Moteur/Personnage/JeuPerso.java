@@ -7,7 +7,7 @@ public class JeuPerso implements Jeu {
     private Personnage perso;
     private ListeElements murs = GenererMurs.genererLimite();
 
-    private ListeElements monstres = GenererMonstre.genererMonstre(3,murs);
+    private ListeElements monstres = GenererMonstre.genererMonstre2(3,murs);
     public JeuPerso(){
         this.perso = new Personnage();
     }
