@@ -16,19 +16,16 @@ public class Personnage {
         int ySuivant = y;
 
         if(c.droite){
-            xSuivant+=DessinPerso.TAILLE/2;
+            x += Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE);
         } else if(c.gauche){
-            xSuivant-=DessinPerso.TAILLE/2;
+            x += Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE);
         } else if (c.haut){
-            ySuivant-=DessinPerso.TAILLE/2;
+            y += Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE);
         } else if (c.bas){
-            ySuivant+=DessinPerso.TAILLE/2;
+            y += Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE);
         }
 
-        if (Deplacement.deplacementPossible(xSuivant, ySuivant, elements)){
-            x = xSuivant;
-            y = ySuivant;
-        }
+
 
 
     }

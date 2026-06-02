@@ -7,13 +7,13 @@ public class JeuPerso implements Jeu {
     private Personnage perso;
     private ListeElements murs = GenererMurs.genererLimite();
 
-    private ListeElements monstres = GenererMonstre.genererMonstre(3, murs);
+    private ListeElements monstres = null;
     public JeuPerso(){
         this.perso = new Personnage();
     }
 
     public void evoluer(Commande c){
-        perso.deplacer(c, ListeElements.concat(monstres, murs));
+        perso.deplacer(c, murs);
     }
 
     public boolean etreFini(){

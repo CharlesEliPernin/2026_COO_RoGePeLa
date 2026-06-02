@@ -11,7 +11,7 @@ public abstract class Element {
 
 
     public boolean estDedans(int x, int y){
-        return ((c1.getX()<=x && x<= c2.getX()-20) && (c1.getY()<=y && y<=c2.getY()-20 ));
+        return ((c1.getX()<=x && x<= c2.getX()) && (c1.getY()<=y && y<=c2.getY() ));
     }
 
     public Couple[] getCouples(){

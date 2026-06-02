@@ -40,7 +40,7 @@ public class DessinPerso implements DessinJeu {
 
         // dessine l'image a afficher avec les primitives de graphics2D
 
-        // dessine la balle
+        // dessine le personnage
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();
         g.fillOval(perso.getX(), perso.getY() , TAILLE, TAILLE);

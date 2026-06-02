@@ -28,8 +28,9 @@ public class GenererMonstre {
                 //monstre de taille 40
                 x2 = x1 + 40;
                 y2 = y1 + 40;
-                possible = Deplacement.deplacementPossible(x1, y1, totalElements);
-                if (possible) possible = Deplacement.deplacementPossible(x2, y2, totalElements);
+                /**
+                possible = Deplacement.deplacementPossible(x1, y1, totalElements,);
+                if (possible) possible = Deplacement.deplacementPossible(x2, y2, totalElements,40);
             }
             c1.setX(x1);
             c1.setY(y1);
@@ -38,6 +39,8 @@ public class GenererMonstre {
             Monstre monstre=new Monstre(c1,c2);
             elements.ajouterElement(monstre);
             totalElements.ajouterElement(monstre);
+                 **/
+            }
         }
         return elements;
     }
