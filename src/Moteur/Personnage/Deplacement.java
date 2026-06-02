@@ -15,7 +15,6 @@ public class Deplacement {
      */
     public static int deplacementPossible(int x, int y, ListeElements elements, String direction, int largeur, int hauteur) {
         int distanceMax = largeur;
-
         switch (direction) {
             case "droite":
                 for (Element elt : elements.getElements()) {

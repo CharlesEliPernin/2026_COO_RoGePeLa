@@ -8,12 +8,14 @@ import Moteur.moteurJeu.Commande;
 public class Personnage extends Element{
     public static int[] TAILLE_PERSO = {DessinPerso.TAILLE,DessinPerso.TAILLE} ;
     public static final Couple INITIAL = new Couple(500,360);
-    private final Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
+    private Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
+
+    private int vie;
     /**
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
-
+        this.vie = 5;
         super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO[0],360+TAILLE_PERSO[1]));
     }
 
