@@ -3,6 +3,11 @@ skinparam classAttributeIconSize 0
 
 ' Création des class
 
+class Amulette {
+    - TAILLE_AMULETTE : int
+    + Amulette(c1 : Couple, c2 : Couple, tag : String)
+}
+
 class CasePiegee {
     - active : booléen
     + CasePiegee(couple1 : Couple, couple2 : Couple)
@@ -26,7 +31,7 @@ class Couple {
 
 class Deplacement {
     + deplacementPossible(p : Personnage,
-    elements : ListeElement, direction : String,
+    elements : ListeElements, direction : String,
     taille : int) : int
 }
 
@@ -47,53 +52,13 @@ abstract class Element <<abstract>> {
     + estTraversable() : boolean
 }
 
+class GenererAmulette {
+    + genererAmulette(totalElements : ListeElements, perso : Element) : void
+}
+
 class GenererCasePiege {
     + generercasePiege(nbcase : int, totalElements
-    : ListeElement, perso : Element) : ListeElement
-}
-
-class Personnage {
-    - x : int
-    - y : int
-    + Personnage()
-    + deplacer() : void
-    + getX() : int
-    + getY() : int
-}
-
-class Monstre {
-    - dégats : int
-    - vie : int
-    - vitesse : int
-    - TAILLE_MONSTRE : int
-    + Monstre()
-    + getVie() : int
-    + getVitesse() : int
-    + getDegats() : int
-}
-
-class Mur {
-    + Mur()
-}
-
-class ListeElement {
-    - elements : ArrayList<Element>
-    + ListeElement()
-    + ajouterElement() : void
-    + getElements() : ArrayList<Element>
-}
-
-class JeuPerso {
-    - perso : Personnage
-    - murs : ListeElement
-    - monstres : ListeElement
-    - elements : ListeElement
-    + JeuPerso()
-    + evoluer() : void
-    + etreFinir() : boolean
-    + getPerso() : Personnage
-    + getMurs() : ListeElement
-    + getMonstres() : ListeElement
+    : ListeElements, perso : Element) : ListeElements
 }
 
 class genererMonstre {
@@ -104,27 +69,92 @@ class genererMur {
     + genererLimite() : ListeElement
 }
 
+class JeuPerso {
+    - perso : Personnage
+    - murs : ListeElements
+    - monstres : ListeElements
+    - casePieges : ListeElements
+    - all : ListeElements
+    + JeuPerso()
+    + evoluer(c : Commande) : void
+    + etreFini() : boolean
+    + getPerso() : Personnage
+    + getMurs() : ListeElements
+    + getMonstres() : ListeElements
+    + getCasePieges() : ListeElements
+}
+
+class ListeElements {
+     - elements : ArrayList<Element>
+     + ListeElements()
+     + ajouterElement(e : Element) : void
+     + concat(l1 : ListeElements, l2 : ListeElements) : ListeElements
+     + getElements() : ArrayList<Element>
+ }
+
+ class Monstre {
+     - TAILLE_MONSTRE : int
+     + Monstre(c1 : Couple, c2 : Couple)
+     + deplacer(c : Commande, elements : ListeElements) : void
+ }
+
+ class Mur {
+     + Mur(couple1 : Couple, couple2 : Couple)
+ }
+
+ class Objet {
+    - tag : String
+    + Objet(c1 : Couple, c2 : Couple)
+    + getTag() : String
+ }
+
+class Personnage {
+    - INITIAL : Couple
+    - positionPerso : Couple
+    + TAILLE_PERSO : int
+    - vie : int
+    + Personnage()
+    + deplacer(c : Commande, elements : ListeElements) : void
+    + getX() : int
+    + getY() : int
+}
+
+class Vivant {
+    - vie : int
+    - degats : int
+    + Vivant(couple1 : Couple, couple2 : Couple, vie : int, degats : int)
+    + deplacer(c : Commande, elements : ListeElements) : void
+    + subirDegat() : void
+    + getVie() : int
+    + getDegats() : int
+    + setVie(vie : int) : int
+    + setDegats(degats : int) : int
+}
+
 ' Relations entre les class
 
-' Personnage hérite de Element
-Personnage -up-|> Element
+' Amulette extends vers Objet
+Amulette --|> Objet
+
+' Monstre extends vers Vivant
+Monstre --|> Vivant
+Personnage --|> Vivant
 
 ' Element possède de 0 à plusieurs Couples
-Element "1" -left- "0..*" Couple
+Element "1" --> "0..*" Couple
 
-' Monstre, Mur et CasePiegee extends vers Element
-Monstre -left-|> Element
-Mur -up-|> Element
+' Mur, CasePiegee, Objet et Vivant extends vers Element
+Mur --|> Element
 CasePiegee --|> Element
+Objet --|> Element
+Vivant --|> Element
 
 ' ListeElement est liée à Element
-ListeElement "1" -right- "0..*" Element
+ListeElements "1" --> "0..*" Element
 
-' Dispositions des class utilitaires (en bas à droite)
-JeuPerso -[hidden]down-> genererMonstre
-DessinPerso -[hidden]down-> JeuPerso
+' JeuPerso contient 1 Personnage
+JeuPerso "1" --> "1" Personnage
+JeuPerso "1" --> "0..*" ListeElements
 
-genererMonstre -[hidden]right-> genererMur
-genererMur -[hidden]right-> Deplacement
-
+DessinPerso "1" --> "1" JeuPerso
 @enduml
