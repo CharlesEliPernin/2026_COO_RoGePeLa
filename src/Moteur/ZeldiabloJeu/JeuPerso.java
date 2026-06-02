@@ -17,7 +17,7 @@ public class JeuPerso implements Jeu {
     public JeuPerso(){
         this.perso = new Personnage();
         this.murs = Mur.genererLimite();
-        this.all = ;
+        this.all = murs;
         this.amulette = GenererAmulette.genererAmulette(murs,perso);
         this.all.ajouterElement(amulette);
         this.monstres = Monstre.genererMonstre(40,all,perso);
