@@ -43,7 +43,7 @@ public class DessinPerso implements DessinJeu {
         // dessine le joueur
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();
-        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO[0], Personnage.TAILLE_PERSO[1]);
+        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
 
         //dessine les murs
         g.setColor(Color.BLACK);

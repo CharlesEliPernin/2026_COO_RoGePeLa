@@ -1,28 +1,20 @@
 package Moteur.Personnage;
 
 import Moteur.MainPerso;
+import Moteur.moteurJeu.Commande;
 
 /**
  * monstre
  */
-public class Monstre extends Element{
-
-    public static int[] TAILLE_MONSTRE = {40,40} ;
-    /**
-     * attributs du monstre:
-     * degats, vie, vitesse
-     */
-    private int degats;
-    private int vie;
-    private int vitesse;
-
+public class Monstre extends Vivant{
+    public static final int TAILLE_MONSTRE = 40;
     /**
      * constructeur
      * @param c1 1er couple de coordonnees
      * @param c2 2eme couple de coordonnees
      */
     public Monstre(Couple c1, Couple c2){
-        super(c1,c2);
+        super(c1,c2,5,1);
     }
 
 
@@ -48,13 +40,13 @@ public class Monstre extends Element{
             int x1=0,y1=0,x2=0,y2=0;
             while (! possible) {
                 possible = true;
-                x1 = (int) (Math.random() * (MainPerso.WIDTH-Monstre.TAILLE_MONSTRE[0]));
-                y1 = (int) (Math.random() * (MainPerso.HEIGHT-Monstre.TAILLE_MONSTRE[1]));
-                x2 = x1 + Monstre.TAILLE_MONSTRE[0];
-                y2 = y1 + Monstre.TAILLE_MONSTRE[1];
+                x1 = (int) (Math.random() * (MainPerso.WIDTH-TAILLE_MONSTRE));
+                y1 = (int) (Math.random() * (MainPerso.HEIGHT-TAILLE_MONSTRE));
+                x2 = x1 + TAILLE_MONSTRE;
+                y2 = y1 + TAILLE_MONSTRE;
 
                 for (Element elt : elements2.getElements()) {
-                    if (elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) || elt.estDedans(x2, y2, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) ) {
+                    if (elt.estDedans(x1, y1, TAILLE_MONSTRE) || elt.estDedans(x2, y2,TAILLE_MONSTRE) ) {
                         possible = false;
                         break;
                     }
@@ -70,32 +62,9 @@ public class Monstre extends Element{
 
 
         return elements;
-    }
+    } 
 
+    public void deplacer(Commande c, ListeElements elements){}
 
-
-    /**
-     *  getter vie
-     * @return vie du monstre
-     */
-    public int getVie() {
-        return vie;
-    }
-
-    /**
-     * getter degats
-     * @return degats du monstre
-     */
-    public int getDegats() {
-        return degats;
-    }
-
-    /**
-     * getter vitesse
-     * @return vitesse du monstre
-     */
-    public int getVitesse() {
-        return vitesse;
-    }
 
 }

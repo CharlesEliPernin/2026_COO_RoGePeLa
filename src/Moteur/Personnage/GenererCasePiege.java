@@ -24,7 +24,7 @@ public class GenererCasePiege {
                 y2 = y1 + 20;
 
                 for (Element elt : elements2.getElements()) {
-                    if (elt.estDedans(x1, y1, 20, 20) || elt.estDedans(x2, y2, 20, 20)) {
+                    if (elt.estDedans(x1, y1, Personnage.TAILLE_PERSO) || elt.estDedans(x2, y2, Personnage.TAILLE_PERSO)) {
                         possible = false;
                         break;
                     }

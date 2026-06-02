@@ -22,9 +22,9 @@ public abstract class Element {
      * @param y
      * @return
      */
-    public boolean estDedans(int x, int y, int largeur, int hauteur){
-        return !(this.c2.getX()<x || x+largeur<this.c1.getX() ||
-                this.c2.getY()<y || y+hauteur<this.c1.getY());
+    public boolean estDedans(int x, int y, int taille){
+        return !(this.c2.getX()<x || x+taille<this.c1.getX() ||
+                this.c2.getY()<y || y+taille<this.c1.getY());
     }
 
     /**
