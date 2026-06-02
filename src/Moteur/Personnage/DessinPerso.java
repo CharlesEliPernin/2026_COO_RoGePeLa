@@ -40,10 +40,6 @@ public class DessinPerso implements DessinJeu {
 
         // dessine l'image a afficher avec les primitives de graphics2D
 
-        // dessine le joueur
-        g.setColor(Color.blue);
-        Personnage perso = jeu.getPerso();
-        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
 
         //dessine les murs
         g.setColor(Color.BLACK);
@@ -56,6 +52,7 @@ public class DessinPerso implements DessinJeu {
         g.setColor(Color.RED);
         for (Element elt : jeu.getMonstres().getElements()){
             g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+            g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
         }
 
         //dessine les cases piégées
@@ -70,6 +67,16 @@ public class DessinPerso implements DessinJeu {
 
 
         }
+        // dessine le joueur
+        g.setColor(Color.blue);
+        Personnage perso = jeu.getPerso();
+        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
+        g.setColor(Color.BLACK);
+        if(perso.getY() <= 25 ){
+            g.setColor(Color.WHITE);
+        }
+        g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
+
 
         //affichage
         g.dispose();
