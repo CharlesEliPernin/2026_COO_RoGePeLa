@@ -1,10 +1,7 @@
 package Moteur.ZeldiabloJeu;
 
 import Moteur.MainPerso;
-import Moteur.ZeldiabloJeu.Modele.CasePiegee;
-import Moteur.ZeldiabloJeu.Modele.Element;
-import Moteur.ZeldiabloJeu.Modele.Monstre;
-import Moteur.ZeldiabloJeu.Modele.Personnage;
+import Moteur.ZeldiabloJeu.Modele.*;
 import Moteur.moteurJeu.DessinJeu;
 
 import java.awt.*;
@@ -63,9 +60,14 @@ public class DessinPerso implements DessinJeu {
                 g.setColor(new Color(122, 90, 100, 50));
                 g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
             }
-
-
         }
+
+        //dessine l'amulette
+        g.setColor(Color.GREEN);
+        Amulette amulette = (Amulette) jeu.getAmulette();
+        g.fillOval(amulette.getCouples()[0].getX(), amulette.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
+
+
         // dessine le joueur
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();

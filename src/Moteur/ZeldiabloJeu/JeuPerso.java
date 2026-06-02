@@ -12,13 +12,17 @@ public class JeuPerso implements Jeu {
     private ListeElements monstres;
     private ListeElements casesPieges;
     private ListeElements all;
+    private Amulette amulette;
 
     public JeuPerso(){
         this.perso = new Personnage();
         this.murs = Mur.genererLimite();
-        this.monstres = Monstre.genererMonstre(40,murs,perso);
+        this.all = ;
+        this.amulette = GenererAmulette.genererAmulette(murs,perso);
+        this.all.ajouterElement(amulette);
+        this.monstres = Monstre.genererMonstre(40,all,perso);
         this.all = ListeElements.concat(monstres,murs);
-        this.casesPieges = GenererCasePiege.genererCasePiege(20,this.all,perso);
+        this.casesPieges = GenererCasePiege.genererCasePiege(20,all,perso);
         this.all = ListeElements.concat(all,casesPieges);
     }
 
@@ -44,6 +48,9 @@ public class JeuPerso implements Jeu {
         return casesPieges;
     }
 
+    public Element getAmulette() {
+        return amulette;
+    }
 
 
 }
