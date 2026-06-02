@@ -26,7 +26,7 @@ public class JeuPerso implements Jeu {
     }
 
     public boolean etreFini(){
-        return false;
+        return perso.getVie()==0;
     }
 
     public Personnage getPerso(){
@@ -42,4 +42,7 @@ public class JeuPerso implements Jeu {
     public ListeElements getCasesPieges() {
         return casesPieges;
     }
+
+
+
 }

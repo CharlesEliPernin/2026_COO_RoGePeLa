@@ -1,5 +1,6 @@
 package Moteur.Personnage;
 
+import Moteur.MainPerso;
 import Moteur.arkanoidJeu.ArkanoidJeu;
 import Moteur.arkanoidJeu.modele.Balle;
 import Moteur.arkanoidJeu.modele.Raquette;
@@ -18,8 +19,7 @@ public class DessinPerso implements DessinJeu {
     /**
      * constructeur d'un dessin
      *
-     * @param j
-     *            jeu que l'on souhaite dessiner a chaque iteration
+     * @param j jeu que l'on souhaite dessiner a chaque iteration
      */
     public DessinPerso(JeuPerso j) {
         this.jeu = j;
@@ -43,26 +43,26 @@ public class DessinPerso implements DessinJeu {
 
         //dessine les murs
         g.setColor(Color.BLACK);
-        for (Element elt : jeu.getMurs().getElements()){
+        for (Element elt : jeu.getMurs().getElements()) {
 
-            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
         }
 
         //dessine les monstres
         g.setColor(Color.RED);
-        for (Element elt : jeu.getMonstres().getElements()){
-            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+        for (Element elt : jeu.getMonstres().getElements()) {
+            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
             g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
         }
 
         //dessine les cases piégées
-        for (Element elt : jeu.getCasesPieges().getElements()){
-            if (((CasePiegee)elt).getActive()){
-                g.setColor(new Color(122,90,26));
-                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+        for (Element elt : jeu.getCasesPieges().getElements()) {
+            if (((CasePiegee) elt).getActive()) {
+                g.setColor(new Color(122, 90, 26));
+                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
             } else {
-                g.setColor(new Color(122,90,100, 50));
-                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+                g.setColor(new Color(122, 90, 100, 50));
+                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
             }
 
 
@@ -70,16 +70,22 @@ public class DessinPerso implements DessinJeu {
         // dessine le joueur
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();
-        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
+        g.fillOval(perso.getX(), perso.getY(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
         g.setColor(Color.BLACK);
-        if(perso.getY() <= 25 ){
+        if (perso.getY() <= 25) {
             g.setColor(Color.WHITE);
         }
         g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
 
+        if (jeu.etreFini()) {
+            g.setFont(new Font("Serif", Font.BOLD, 100));
+            g.setColor(Color.BLACK);
+            // gameOver
+            g.drawString("GAME OVER", MainPerso.WIDTH / 2, MainPerso.HEIGHT / 2);
+        }
 
         //affichage
         g.dispose();
     }
-
 }
+
