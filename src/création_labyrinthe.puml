@@ -1,0 +1,108 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' Création des class
+
+class Personnage {
+    - x : int
+    - y : int
+    + Personnage()
+    + deplacer() : void
+    + getX() : int
+    + getY() : int
+}
+
+abstract class Element <<abstract>> {
+    - c1 : Couple
+    - c2 : Couple
+    + Element()
+    + estDedans() : booléen
+    + getCouples() : Couple
+}
+
+class Couple {
+    - x : int
+    - y : int
+    + getX() : int
+    + getY() : int
+    + setX() : void
+    + setY() : void
+    + Couple()
+}
+
+class Monstre {
+    - dégats : int
+    - vie : int
+    - vitesse : int
+    - TAILLE_MONSTRE : int
+    + Monstre()
+    + getVie() : int
+    + getVitesse() : int
+    + getDegats() : int
+}
+
+class Mur {
+    + Mur()
+}
+
+class ListeElement {
+    - elements : ArrayList<Element>
+    + ListeElement()
+    + ajouterElement() : void
+    + getElements() : ArrayList<Element>
+}
+
+class JeuPerso {
+    - perso : Personnage
+    - murs : ListeElement
+    - monstres : ListeElement
+    - elements : ListeElement
+    + JeuPerso()
+    + evoluer() : void
+    + etreFinir() : booléen
+    + getPerso() : Personnage
+    + getMurs() : ListeElement
+    + getMonstres() : ListeElement
+}
+
+class DessinPerso {
+    + TAILLE : Int
+    + dessinPerso()
+    + dessiner() : void
+}
+
+class genererMonstre {
+    + genererMonstre2(n) : ListeElement
+}
+
+class genererMur {
+    + genererLimite() : ListeElement
+}
+
+class Deplacement {
+    + deplacementPossible()
+}
+
+' Relations entre les class
+
+' Personnage hérite de Element
+Personnage -up-|> Element
+
+' Element possède de 0 à plusieurs Couples
+Element "1" -left- "0..*" Couple
+
+' Monstre et Mur extends vers Element
+Monstre -left-|> Element
+Mur -up-|> Element
+
+' ListeElement est liée à Element
+ListeElement "1" -right- "0..*" Element
+
+' Dispositions des class utilitaires (en bas à droite)
+JeuPerso -[hidden]down-> genererMonstre
+DessinPerso -[hidden]down-> JeuPerso
+
+genererMonstre -[hidden]right-> genererMur
+genererMur -[hidden]right-> Deplacement
+
+@enduml
