@@ -20,9 +20,9 @@ public abstract class Element {
      * @param y
      * @return
      */
-    public boolean estDedans(int x, int y){
-        // si x1<=x<=x2 et y1<=y<=y2 alors les coordonnées sont dans l'élément
-        return ((c1.getX()<=x && x<= c2.getX()-20) && (c1.getY()<=y && y<=c2.getY()-20 ));
+    public boolean estDedans(int x, int y, int largeur, int hauteur){
+        return !(this.c2.getX()<x || x+largeur<this.c1.getX() ||
+                this.c2.getY()<y || y+hauteur<this.c1.getY());
     }
 
     /**

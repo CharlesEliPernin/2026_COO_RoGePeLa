@@ -50,11 +50,11 @@ public class DessinPerso implements DessinJeu {
             g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
         }
 
-        //dessine les monstres
-        g.setColor(Color.RED);
-        for (Element elt : jeu.getMonstres().getElements()){
-            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
-        }
+//        //dessine les monstres
+//        g.setColor(Color.RED);
+//        for (Element elt : jeu.getMonstres().getElements()){
+//            g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
+//        }
 
         //affichage
         g.dispose();

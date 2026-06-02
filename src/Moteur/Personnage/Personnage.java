@@ -30,13 +30,13 @@ public class Personnage {
 
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            x+=Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE);
+            x+=Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE,DessinPerso.TAILLE);
         } else if(c.gauche){
-            x-=Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE);
+            x-=Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE,DessinPerso.TAILLE);
         } else if (c.haut){
-            y-=Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE);
+            y-=Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE,DessinPerso.TAILLE);
         } else if (c.bas){
-            y+=Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE);
+            y+=Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE,DessinPerso.TAILLE);
         }
 
 
