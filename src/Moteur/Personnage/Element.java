@@ -3,6 +3,7 @@ package Moteur.Personnage;
 public abstract class Element {
     private Couple c1;
     private Couple c2;
+    private boolean estTraversable;
 
     /**
      * Constructeur de la classe élement qui prend en param deux couples qui représente les coo des extrémités de l'élément
@@ -12,6 +13,7 @@ public abstract class Element {
     public Element(Couple couple1, Couple couple2){
         this.c1 = couple1;
         this.c2 = couple2;
+        this.estTraversable = false;
     }
 
     /**
@@ -32,6 +34,14 @@ public abstract class Element {
      */
     public Couple[] getCouples(){
         return new Couple[] {c1,c2};
+    }
+
+    public void setTraversable(boolean b){
+        this.estTraversable = b;
+    }
+
+    public boolean estTraversable(){
+        return this.estTraversable;
     }
 
 

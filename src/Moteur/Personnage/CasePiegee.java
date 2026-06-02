@@ -14,6 +14,7 @@ public class CasePiegee extends Element{
     public CasePiegee(Couple couple1, Couple couple2) {
         super(couple1, couple2);
         this.active = true;
+        this.setTraversable(true);
     }
 
     public void activer(){
