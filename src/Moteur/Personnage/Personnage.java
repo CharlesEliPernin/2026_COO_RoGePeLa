@@ -6,9 +6,11 @@ import Moteur.moteurJeu.Commande;
  * Classe personnage qui gère les coordonnées et déplacements du personnage
  */
 public class Personnage extends Element{
-    public static int[] TAILLE_PERSO = {DessinPerso.TAILLE,DessinPerso.TAILLE} ;
     public static final Couple INITIAL = new Couple(500,360);
     private Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
+    public static final int TAILLE = 20;
+    public static int[] TAILLE_PERSO = {TAILLE,TAILLE} ;
+
 
     private int vie;
     /**
@@ -28,23 +30,17 @@ public class Personnage extends Element{
      *                 si le déplacement est possible.
      */
     public void deplacer(Commande c, ListeElements elements){
-
-
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"droite",DessinPerso.TAILLE,DessinPerso.TAILLE));
+            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"droite",TAILLE,TAILLE));
         } else if(c.gauche){
-            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"gauche",DessinPerso.TAILLE,DessinPerso.TAILLE));
+            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"gauche",TAILLE,TAILLE));
         } else if (c.haut){
-            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"haut",DessinPerso.TAILLE,DessinPerso.TAILLE));
-
+            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"haut",TAILLE,TAILLE));
         } else if (c.bas){
-            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"bas",DessinPerso.TAILLE,DessinPerso.TAILLE));
+            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"bas",TAILLE,TAILLE));
 
         }
-
-
-
     }
 
     /**

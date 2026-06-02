@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
 
 public class DessinPerso implements DessinJeu {
-    public static final int TAILLE = 20;
+
 
     JeuPerso jeu;
 
@@ -43,7 +43,7 @@ public class DessinPerso implements DessinJeu {
         // dessine le joueur
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();
-        g.fillOval(perso.getX(), perso.getY() , TAILLE, TAILLE);
+        g.fillOval(perso.getX(), perso.getY() , Personnage.TAILLE_PERSO[0], Personnage.TAILLE_PERSO[1]);
 
         //dessine les murs
         g.setColor(Color.BLACK);

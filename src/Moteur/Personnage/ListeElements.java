@@ -21,6 +21,12 @@ public class ListeElements {
         elements.add(e);
     }
 
+    /**
+     * concatene 2 listes d'elements
+     * @param l1 1ere liste
+     * @param l2 2eme liste
+     * @return la liste concatene
+     */
     public static ListeElements concat(ListeElements l1, ListeElements l2){
         ListeElements l = new ListeElements();
         for (Element elt : l1.getElements()){
