@@ -18,9 +18,9 @@ public class Personnage {
         if(c.droite){
             x += Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE);
         } else if(c.gauche){
-            x += Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE);
+            x -= Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE);
         } else if (c.haut){
-            y += Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE);
+            y -= Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE);
         } else if (c.bas){
             y += Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE);
         }
