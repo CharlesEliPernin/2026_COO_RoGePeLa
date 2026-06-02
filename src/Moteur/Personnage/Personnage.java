@@ -26,24 +26,19 @@ public class Personnage {
      *                 si le déplacement est possible.
      */
     public void deplacer(Commande c, ListeElements elements){
-        int xSuivant = x;
-        int ySuivant = y;
+
 
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            xSuivant+=DessinPerso.TAILLE/2;
+            x+=Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE);
         } else if(c.gauche){
-            xSuivant-=DessinPerso.TAILLE/2;
+            x-=Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE);
         } else if (c.haut){
-            ySuivant-=DessinPerso.TAILLE/2;
+            y-=Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE);
         } else if (c.bas){
-            ySuivant+=DessinPerso.TAILLE/2;
+            y+=Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE);
         }
-        // Si le déplacement est possible alors on remplace les coordonnées actuelles par les nouvelles
-        if (Deplacement.deplacementPossible(xSuivant, ySuivant, elements)){
-            x = xSuivant;
-            y = ySuivant;
-        }
+
 
 
     }
