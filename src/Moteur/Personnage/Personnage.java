@@ -66,4 +66,8 @@ public class Personnage extends Element{
             this.vie = 0;
         }
     }
+
+    public int getVie() {
+        return this.vie;
+    }
 }
