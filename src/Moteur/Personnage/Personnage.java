@@ -16,13 +16,13 @@ public class Personnage {
         int ySuivant = y;
 
         if(c.droite){
-            xSuivant+=20;
+            xSuivant+=DessinPerso.TAILLE/2;
         } else if(c.gauche){
-            xSuivant-=20;
+            xSuivant-=DessinPerso.TAILLE/2;
         } else if (c.haut){
-            ySuivant-=20;
+            ySuivant-=DessinPerso.TAILLE/2;
         } else if (c.bas){
-            ySuivant+=20;
+            ySuivant+=DessinPerso.TAILLE/2;
         }
 
         if (Deplacement.deplacementPossible(xSuivant, ySuivant, elements)){
