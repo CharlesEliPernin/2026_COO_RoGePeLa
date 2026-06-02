@@ -1,4 +1,4 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu.Modele;
 
 public class Amulette extends Objet{
     public static final int TAILLE_AMULETTE = 20;
