@@ -3,6 +3,55 @@ skinparam classAttributeIconSize 0
 
 ' Création des class
 
+class CasePiegee {
+    - active : booléen
+    + CasePiegee(couple1 : Couple, couple2 : Couple)
+    + activer() : void
+    + getActive() : boolean
+}
+
+class contact {
+    + contact(elt : Element, j : Personnage) : void
+}
+
+class Couple {
+    - x : int
+    - y : int
+    + Couple(x : int, y : int)
+    + getX() : int
+    + getY() : int
+    + setX() : void
+    + setY() : void
+}
+
+class Deplacement {
+    + deplacementPossible(p : Personnage,
+    elements : ListeElement, direction : String,
+    taille : int) : int
+}
+
+class DessinPerso {
+    - jeu : JeuPerso
+    + dessinPerso(j : JeuPerso)
+    + dessiner(image : BufferedImage) : void
+}
+
+abstract class Element <<abstract>> {
+    - c1 : Couple
+    - c2 : Couple
+    - estTraversable : boolean
+    + Element(couple1 : Couple, couple2 : Couple)
+    + estDedans(x : int, y : int, taille : int) : boolean
+    + getCouples() : Couple
+    + setTraversable(b : boolean) : void
+    + estTraversable() : boolean
+}
+
+class GenererCasePiege {
+    + generercasePiege(nbcase : int, totalElements
+    : ListeElement, perso : Element) : ListeElement
+}
+
 class Personnage {
     - x : int
     - y : int
@@ -10,24 +59,6 @@ class Personnage {
     + deplacer() : void
     + getX() : int
     + getY() : int
-}
-
-abstract class Element <<abstract>> {
-    - c1 : Couple
-    - c2 : Couple
-    + Element()
-    + estDedans() : booléen
-    + getCouples() : Couple
-}
-
-class Couple {
-    - x : int
-    - y : int
-    + getX() : int
-    + getY() : int
-    + setX() : void
-    + setY() : void
-    + Couple()
 }
 
 class Monstre {
@@ -59,16 +90,10 @@ class JeuPerso {
     - elements : ListeElement
     + JeuPerso()
     + evoluer() : void
-    + etreFinir() : booléen
+    + etreFinir() : boolean
     + getPerso() : Personnage
     + getMurs() : ListeElement
     + getMonstres() : ListeElement
-}
-
-class DessinPerso {
-    + TAILLE : Int
-    + dessinPerso()
-    + dessiner() : void
 }
 
 class genererMonstre {
@@ -79,10 +104,6 @@ class genererMur {
     + genererLimite() : ListeElement
 }
 
-class Deplacement {
-    + deplacementPossible()
-}
-
 ' Relations entre les class
 
 ' Personnage hérite de Element
@@ -91,9 +112,10 @@ Personnage -up-|> Element
 ' Element possède de 0 à plusieurs Couples
 Element "1" -left- "0..*" Couple
 
-' Monstre et Mur extends vers Element
+' Monstre, Mur et CasePiegee extends vers Element
 Monstre -left-|> Element
 Mur -up-|> Element
+CasePiegee --|> Element
 
 ' ListeElement est liée à Element
 ListeElement "1" -right- "0..*" Element
