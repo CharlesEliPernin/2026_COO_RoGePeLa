@@ -39,6 +39,7 @@ public class DessinPerso implements DessinJeu {
         Graphics2D g = (Graphics2D) image.getGraphics();
 
         // dessine l'image a afficher avec les primitives de graphics2D
+
         // dessine le joueur
         g.setColor(Color.blue);
         Personnage perso = jeu.getPerso();
@@ -47,6 +48,7 @@ public class DessinPerso implements DessinJeu {
         //dessine les murs
         g.setColor(Color.BLACK);
         for (Element elt : jeu.getMurs().getElements()){
+
             g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(),elt.getCouples()[1].getX() -elt.getCouples()[0].getX(),elt.getCouples()[1].getY() -elt.getCouples()[0].getY());
         }
 

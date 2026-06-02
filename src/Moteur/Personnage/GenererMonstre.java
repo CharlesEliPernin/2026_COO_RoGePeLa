@@ -47,9 +47,15 @@ public class GenererMonstre {
 
 
 
-    public static ListeElements genererMonstre2(int nbMonstre,ListeElements totalElements){
+    public static ListeElements genererMonstre2(int nbMonstre,ListeElements totalElements,Element perso){
         ListeElements elements = new ListeElements();
 
+        ListeElements elements2 = new ListeElements();
+
+        for (Element elt : totalElements.getElements()) {
+            elements2.ajouterElement(elt);
+        }
+        elements2.ajouterElement(perso);
         boolean possible = false;
         for (int i = 0; i < nbMonstre; i++) {
             possible = false;
@@ -61,7 +67,7 @@ public class GenererMonstre {
                 x2 = x1 + Monstre.TAILLE_MONSTRE[0];
                 y2 = y1 + Monstre.TAILLE_MONSTRE[1];
 
-                for (Element elt : totalElements.getElements()) {
+                for (Element elt : elements2.getElements()) {
                     if (elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) || elt.estDedans(x2, y2, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) ) {
                         possible = false;
                         break;
@@ -71,7 +77,7 @@ public class GenererMonstre {
 
             Monstre m = new Monstre(new Couple(x1,y1),new Couple(x2,y2));
             elements.ajouterElement(m);
-            totalElements.ajouterElement(m);
+            elements2.ajouterElement(m);
             System.out.println(x1 + " " + y1 + " " + x2 + " " + y2);
 
         }

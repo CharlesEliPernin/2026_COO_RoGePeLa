@@ -5,16 +5,16 @@ import Moteur.moteurJeu.Commande;
 /**
  * Classe personnage qui gère les coordonnées et déplacements du personnage
  */
-public class Personnage {
-    private int x;
-    private int y;
-
+public class Personnage extends Element{
+    public static int[] TAILLE_PERSO = {DessinPerso.TAILLE,DessinPerso.TAILLE} ;
+    public static final Couple INITIAL = new Couple(500,360);
+    private final Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
     /**
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
-        this.x = 500;
-        this.y = 360;
+
+        super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO[0],360+TAILLE_PERSO[1]));
     }
 
     /**
@@ -30,13 +30,15 @@ public class Personnage {
 
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            x+=Deplacement.deplacementPossible(x,y,elements,"droite",DessinPerso.TAILLE,DessinPerso.TAILLE);
+            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"droite",DessinPerso.TAILLE,DessinPerso.TAILLE));
         } else if(c.gauche){
-            x-=Deplacement.deplacementPossible(x,y,elements,"gauche",DessinPerso.TAILLE,DessinPerso.TAILLE);
+            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"gauche",DessinPerso.TAILLE,DessinPerso.TAILLE));
         } else if (c.haut){
-            y-=Deplacement.deplacementPossible(x,y,elements,"haut",DessinPerso.TAILLE,DessinPerso.TAILLE);
+            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"haut",DessinPerso.TAILLE,DessinPerso.TAILLE));
+
         } else if (c.bas){
-            y+=Deplacement.deplacementPossible(x,y,elements,"bas",DessinPerso.TAILLE,DessinPerso.TAILLE);
+            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this.positionPerso.getX(),this.positionPerso.getY(),elements,"bas",DessinPerso.TAILLE,DessinPerso.TAILLE));
+
         }
 
 
@@ -49,7 +51,7 @@ public class Personnage {
      * @return x
      */
     public int getX() {
-        return x;
+        return this.positionPerso.getX();
     }
 
     /**
@@ -57,6 +59,6 @@ public class Personnage {
      * @return y
      */
     public int getY() {
-        return y;
+        return this.positionPerso.getY();
     }
 }

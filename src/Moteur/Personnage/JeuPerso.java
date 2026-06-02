@@ -4,12 +4,16 @@ import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
 
 public class JeuPerso implements Jeu {
-    private Personnage perso;
-    private ListeElements murs = GenererMurs.genererLimite();
 
-    private ListeElements monstres = GenererMonstre.genererMonstre2(3,murs);
+
+    private Personnage perso;
+    private ListeElements murs;
+    private ListeElements monstres;
+
     public JeuPerso(){
+        this.murs = GenererMurs.genererLimite();
         this.perso = new Personnage();
+        this.monstres = GenererMonstre.genererMonstre2(3,murs,perso);
     }
 
     public void evoluer(Commande c){

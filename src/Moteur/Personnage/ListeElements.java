@@ -22,10 +22,14 @@ public class ListeElements {
     }
 
     public static ListeElements concat(ListeElements l1, ListeElements l2){
+        ListeElements l = new ListeElements();
         for (Element elt : l1.getElements()){
-            l2.ajouterElement(elt);
+            l.ajouterElement(elt);
         }
-        return l2;
+        for (Element elt : l2.getElements()){
+            l.ajouterElement(elt);
+        }
+        return l;
     }
 
     /**
