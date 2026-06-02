@@ -62,7 +62,7 @@ public class GenererMonstre {
                 y2 = y1 + Monstre.TAILLE_MONSTRE[1];
 
                 for (Element elt : totalElements.getElements()) {
-                    if (elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) || elt.estDedans(x2, y2, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) || ) {
+                    if (elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) || elt.estDedans(x2, y2, Monstre.TAILLE_MONSTRE[0], Monstre.TAILLE_MONSTRE[1]) ) {
                         possible = false;
                         break;
                     }
