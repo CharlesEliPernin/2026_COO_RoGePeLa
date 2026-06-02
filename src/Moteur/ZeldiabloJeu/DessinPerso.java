@@ -1,15 +1,14 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu;
 
 import Moteur.MainPerso;
-import Moteur.arkanoidJeu.ArkanoidJeu;
-import Moteur.arkanoidJeu.modele.Balle;
-import Moteur.arkanoidJeu.modele.Raquette;
+import Moteur.ZeldiabloJeu.Modele.CasePiegee;
+import Moteur.ZeldiabloJeu.Modele.Element;
+import Moteur.ZeldiabloJeu.Modele.Monstre;
+import Moteur.ZeldiabloJeu.Modele.Personnage;
 import Moteur.moteurJeu.DessinJeu;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-
-import javax.swing.JPanel;
 
 public class DessinPerso implements DessinJeu {
 

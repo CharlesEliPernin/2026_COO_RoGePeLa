@@ -1,5 +1,6 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu;
 
+import Moteur.ZeldiabloJeu.Modele.*;
 import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
 

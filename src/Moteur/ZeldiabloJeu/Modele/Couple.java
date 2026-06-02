@@ -1,4 +1,4 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu.Modele;
 
 /**
  * Sert a representer un couple de coordonnées (x,y)

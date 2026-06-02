@@ -1,4 +1,4 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu.Modele;
 
 public class Contact {
     public static void contact(Element elt, Personnage j){

@@ -1,6 +1,4 @@
-package Moteur.Personnage;
-
-import Moteur.MainPerso;
+package Moteur.ZeldiabloJeu.Modele;
 
 public class CasePiegee extends Element{
 

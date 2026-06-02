@@ -1,8 +1,7 @@
 package Moteur;
 
-import Moteur.Personnage.DessinPerso;
-import Moteur.Personnage.JeuPerso;
-import Moteur.Personnage.Personnage;
+import Moteur.ZeldiabloJeu.DessinPerso;
+import Moteur.ZeldiabloJeu.JeuPerso;
 import Moteur.moteurJeu.MoteurGraphique;
 
 import java.util.Scanner;

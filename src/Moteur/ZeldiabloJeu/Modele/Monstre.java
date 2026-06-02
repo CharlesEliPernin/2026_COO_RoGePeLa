@@ -1,4 +1,4 @@
-package Moteur.Personnage;
+package Moteur.ZeldiabloJeu.Modele;
 
 import Moteur.MainPerso;
 import Moteur.moteurJeu.Commande;
