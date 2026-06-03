@@ -38,14 +38,19 @@ public class CalculChemin {
         int xP = p.getX();
         int yP = p.getY();
 
-        if(Math.abs(xP - xM) > Math.abs(yP - yM)){
-            retour = "x";
-        }
-        if(Math.abs(xP - xM) < Math.abs(yP - yM)){
-            retour = "y";
-        }
-        if(Math.abs(xP - xM) == Math.abs(yP - yM)){
-            retour = "x";
+        if( Math.abs(xP - xM) > Math.abs(yP - yM)){
+            if (xP < xM){
+                retour = "gauche";
+            }else retour = "droite";
+        }else if( Math.abs(xP - xM) < Math.abs(yP - yM)){
+            if (yP < yM){
+                retour = "haut";
+            }else retour = "bas";
+        }else if(Math.abs(xP - xM) == Math.abs(yP - yM)){
+            if (xP < xM){
+                retour = "gauche";
+            }else retour = "droite";
+
         }
 
         return retour;
