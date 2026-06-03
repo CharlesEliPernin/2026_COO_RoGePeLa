@@ -38,18 +38,50 @@ public class CalculChemin {
         int xP = p.getX();
         int yP = p.getY();
 
-        if(Math.abs(xP - xM) > Math.abs(yP - yM)){
-            retour = "x";
-        }
-        if(Math.abs(xP - xM) < Math.abs(yP - yM)){
-            retour = "y";
-        }
-        if(Math.abs(xP - xM) == Math.abs(yP - yM)){
-            retour = "x";
+        if( Math.abs(xP - xM) > Math.abs(yP - yM)){
+            if (xP < xM){
+                retour = "gauche";
+            }else retour = "droite";
+        }else if( Math.abs(xP - xM) < Math.abs(yP - yM)){
+            if (yP < yM){
+                retour = "haut";
+            }else retour = "bas";
+        }else if(Math.abs(xP - xM) == Math.abs(yP - yM)){
+            if (xP < xM){
+                retour = "gauche";
+            }else retour = "droite";
+
         }
 
         return retour;
     }
+
+    public static String focusDG(Personnage p, Monstre m){
+        String retour = "";
+        int xM = m.getX();
+        int xP = p.getX();
+
+        if (xM<xP){
+            retour = "droite";
+        }else if (xM>xP) retour = "gauche";
+        else retour = "gauche";
+
+        return retour;
+    }
+
+    public static String focusHB(Personnage p, Monstre m){
+        String retour = "";
+        int yM = m.getY();
+        int yP = p.getY();
+
+        if (yM<yP){
+            retour = "bas";
+        }else if (yM>yP) retour = "bas";
+        else retour = "haut";
+
+        return retour;
+    }
+
 
 
 }
