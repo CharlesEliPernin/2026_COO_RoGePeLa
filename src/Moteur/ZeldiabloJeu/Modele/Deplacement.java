@@ -1,8 +1,6 @@
 package Moteur.ZeldiabloJeu.Modele;
 
 import Moteur.MainPerso;
-import Moteur.ZeldiabloJeu.DessinPerso;
-import Moteur.moteurJeu.DessinJeu;
 
 public class Deplacement {
 
@@ -17,28 +15,33 @@ public class Deplacement {
      * @return nombre de pixels qu'on peut avancer au maximum
      */
     public static int deplacementPossible(Vivant v, ListeElements elements, String direction, int taille) {
-        int x = v.getX();
-        int y = v.getY();
-        int distanceMax = taille / 2;
+        int x = v.getX1();
+        int y = v.getY1();
+        int distanceMax = taille /2;
+
+        for (Element elt : elements.getElements()) {
         switch (direction) {
             case "droite":
-                for (Element elt : elements.getElements()) {
+
                     // Teste en avançant pixel par pixel vers la droite
-                    for (int i = 1; i <= distanceMax; i++) {
-                        if (elt.estDedans(x + i, y, taille)) {
-                            Contact.contact(elt, v);
-                            if (!elt.estTraversable()) {
-                                distanceMax = i - 1;
-                                break;
+                    if(elt != v){
+                        for (int i = 1; i <= distanceMax; i++) {
+                            if (elt.estDedans(x + i, y, taille)) {
+                                Contact.contact(elt, v);
+                                if (!elt.estTraversable()) {
+                                    distanceMax = i - 1;
+                                    break;
+                                }
                             }
                         }
                     }
-                }
+
                 break;
 
             case "gauche":
-                for (Element elt : elements.getElements()) {
+
                     // Teste en avançant pixel par pixel vers la gauche
+                    if(elt != v){
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x - i, y, taille)) {
                             Contact.contact(elt, v);
@@ -52,8 +55,9 @@ public class Deplacement {
                 break;
 
             case "bas":
-                for (Element elt : elements.getElements()) {
+
                     // Teste en avançant pixel par pixel vers le bas
+                    if(elt != v){
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x, y + i, taille)) {
                             Contact.contact(elt, v);
@@ -67,8 +71,9 @@ public class Deplacement {
                 break;
 
             case "haut":
-                for (Element elt : elements.getElements()) {
+
                     // Teste en avançant pixel par pixel vers le haut
+                    if(elt != v){
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x, y - i, taille)) {
                             Contact.contact(elt, v);
@@ -80,90 +85,17 @@ public class Deplacement {
                     }
                 }
                 break;
+
+
+
         }
 
-        return distanceMax;
-    }
-
-    public static int deplacementVersMur(Monstre m, Personnage p, ListeElements elements, String direction, int taille) {
-        int x = m.getX();
-        int y = m.getY();
-        int distanceMax = MainPerso.WIDTH;
-        switch (direction) {
-            case "droite":
-                for (Element elt : elements.getElements()) {
-                    // Teste en avançant pixel par pixel vers la droite
-                    for (int i = 1; i <= distanceMax; i++) {
-                        if (elt.estDedans(x + i, y, taille) || ( i == p.getX())) {
-                            if (!elt.estTraversable()){
-                                distanceMax = i - 1;
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-
-            case "gauche":
-                for (Element elt : elements.getElements()) {
-                    // Teste en avançant pixel par pixel vers la gauche
-                    for (int i = 1; i <= distanceMax; i++) {
-                        if (elt.estDedans(x - i, y, taille) || ( i == p.getCouples()[1].getX()))
-                            if (!elt.estTraversable()) {
-                                distanceMax = i - 1;
-                                break;
-                            }
-                    }
-                }
-
-                break;
-
-            case "bas":
-                for (Element elt : elements.getElements()) {
-                    // Teste en avançant pixel par pixel vers le bas
-                    for (int i = 1; i <= distanceMax; i++) {
-                        if (elt.estDedans(x, y + i, taille) || ( i == p.getY())) {
-                            if (!elt.estTraversable()) {
-                                distanceMax = i - 1;
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
-
-            case "haut":
-                for (Element elt : elements.getElements()) {
-                    // Teste en avançant pixel par pixel vers le haut
-                    for (int i = 1; i <= distanceMax; i++) {
-                        if (elt.estDedans(x, y - i, taille) || ( i == p.getCouples()[1].getY())) {
-                            if (!elt.estTraversable()) {
-                                distanceMax = i - 1;
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
         }
 
         return distanceMax;
     }
 
 
-    public static String allerVers(Couple c, Monstre m){
-        String res = "";
-        if(c.getX() == m.getX() && c.getY() > m.getY()){
-            res = "bas";
-        }else if(c.getX() == m.getX() && c.getY() < m.getY()){
-            res = "haut";
-        }else if(c.getX() > m.getX() && c.getY() == m.getY()){
-            res = "droite";
-        }else if(c.getX() < m.getX() && c.getY() == m.getY()){
-            res = "gauche";
-        }
-        return res;
-    }
 
 
 

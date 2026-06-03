@@ -78,6 +78,8 @@ public abstract class Vivant extends Element{
 
 
 
-    public abstract int getX();
-    public abstract int getY();
+    public abstract int getX1();
+    public abstract int getY1();
+    public abstract int getX2();
+    public abstract int getY2();
 }

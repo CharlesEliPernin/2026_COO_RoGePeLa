@@ -44,19 +44,7 @@ public class DessinPerso implements DessinJeu {
             g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
         }
 
-        //dessine les monstres
-        g.setColor(Color.RED);
-        for (Element elt : jeu.getMonstres().getElements()) {
-            if(((Monstre)elt).estVivant()){
-                g.fillOval(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), Monstre.TAILLE_MONSTRE, Monstre.TAILLE_MONSTRE );
-                g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
-            } else {
-                for (Couple c : ((Monstre) elt).getSang()) {
-                    g.drawOval(c.getX(), c.getY(), 2, 2);
-                }
-            }
 
-        }
 
         //dessine les cases piégées
         for (Element elt : jeu.getCasesPieges().getElements()) {
@@ -71,13 +59,27 @@ public class DessinPerso implements DessinJeu {
             }
         }
 
+        //dessine les monstres
+        g.setColor(Color.RED);
+        for (Element elt : jeu.getMonstres().getElements()) {
+            if(((Monstre)elt).estVivant()){
+                g.fillOval(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), Monstre.TAILLE_MONSTRE, Monstre.TAILLE_MONSTRE );
+                g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
+            } else {
+                for (Couple c : ((Monstre) elt).getSang()) {
+//                    g.drawOval(c.getX(), c.getY(), 2, 2);
+                }
+            }
+
+        }
+
         //dessine l'amulette
         g.setColor(Color.GREEN);
         if (!perso.getAmulette()) {
             Amulette amulette = (Amulette) jeu.getAmulette();
             g.fillOval(amulette.getCouples()[0].getX(), amulette.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
         } else {
-            g.fillOval(perso.getX()+Personnage.TAILLE_PERSO, perso.getY()-Personnage.TAILLE_PERSO/2, 12,12);
+            g.fillOval(perso.getX1()+Personnage.TAILLE_PERSO, perso.getY1()-Personnage.TAILLE_PERSO/2, 12,12);
             g.setColor(new Color(0,255,0,100));
             Depot depot = (Depot) jeu.getDepot();
             g.fillOval(depot.getCouples()[0].getX(), depot.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
@@ -90,12 +92,12 @@ public class DessinPerso implements DessinJeu {
         // dessine le joueur
         g.setColor(Color.blue);
         if (perso.estVivant()) {
-            g.fillOval(perso.getX(), perso.getY(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
+            g.fillOval(perso.getX1(), perso.getY1(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
             g.setColor(Color.BLACK);
-            if (perso.getY() <= 25) {
+            if (perso.getY1() <= 25) {
                 g.setColor(Color.WHITE);
             }
-            g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
+            g.drawString(Integer.toString(perso.getVie()), perso.getX1(), perso.getY1());
         }
 
 

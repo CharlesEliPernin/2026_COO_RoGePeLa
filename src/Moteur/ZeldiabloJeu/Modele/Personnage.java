@@ -42,12 +42,20 @@ public class Personnage extends Vivant{
         }
     }
 
-    public int getX(){
+    public int getX1(){
         return this.positionPerso.getX();
     }
-    public int getY(){
+    public int getY1(){
         return this.positionPerso.getY();
     }
+
+    public int getX2(){
+        return this.getCouples()[1].getX();
+    }
+    public int getY2(){
+        return this.getCouples()[1].getY();
+    }
+
     public boolean getAmulette(){
         return this.possedeAmulette;
     }

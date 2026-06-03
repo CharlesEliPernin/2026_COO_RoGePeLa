@@ -1,6 +1,12 @@
 package Moteur.moteurJeu;
 
 
+import java.util.Timer;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
 /**
  * classe MoteurGraphique represente un moteur de jeu generique.
  * 
@@ -46,24 +52,20 @@ public class MoteurGraphique {
 		this.gui = new InterfaceGraphique(this.dessin,width,height);
 		Controleur controle = this.gui.getControleur();
 
-		// boucle de jeu
+		double dernier = System.nanoTime();
 		while (!this.jeu.etreFini()) {
-			// demande controle utilisateur
 			Commande c = controle.getCommande();
-			// fait evoluer le jeu
+			double now = System.nanoTime();
+			if (now - dernier > 500000000) {
+				this.jeu.evoluerMonstre();
+				dernier = now;
+			}
 			this.jeu.evoluer(c);
-
-
-
-//			this.jeu.evoluerMonstre();
-
-
-
-			// affiche le jeu
 			this.gui.dessiner();
-			// met en attente
 			Thread.sleep(100);
 		}
 	}
+
+
 
 }

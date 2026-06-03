@@ -1,6 +1,5 @@
 package Moteur.ZeldiabloJeu.Modele;
 
-import Moteur.MainPerso;
 import Moteur.moteurJeu.Commande;
 
 /**
@@ -40,12 +39,19 @@ public class Monstre extends Vivant{
     }
 
     @Override
-    public int getX() {
+    public int getX1() {
         return this.getCouples()[0].getX();
     }
     @Override
-    public int getY() {
+    public int getY1() {
         return this.getCouples()[0].getY();
+    }
+
+    public int getX2(){
+        return this.getCouples()[1].getX();
+    }
+    public int getY2(){
+        return this.getCouples()[1].getY();
     }
 
     public void setY(int y){

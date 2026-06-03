@@ -8,12 +8,7 @@ class Amulette {
     + Amulette(c1 : Couple, c2 : Couple, tag : String)
 }
 
-class CalculChemin {
-    + calculerChemin(p : Personnage, m : Monstre) : ArrayList<Couple>
-    - focus(p : Personnage, m :  Monstre) : String
-    + focusDG(p : Personnage, m : Monstre) : String
-    + focusHB(p : Personnage, m : Monstre) : String
-}
+
 
 class CasePiegee {
     - active : boolean
@@ -40,9 +35,7 @@ class Deplacement {
     + deplacementPossible(p : Personnage,
     elements : ListeElements, direction : String,
     taille : int) : int
-    + deplacementVersMur(m : Monstre, p : Personnage,
-    elements : ListeElements, direction : String, taille
-     : int) : int
+
 }
 
 class Depot {
@@ -199,7 +192,6 @@ JeuPerso "1" --> "1" Depot
 DessinPerso "1" --> "1" JeuPerso
 
 ' les class generer sont liés à leur class generation
-GenererAmulette --> Amulette
 GenererDepot --> Depot
 GenererCasePiege --> CasePiegee
 GenererMonstre --> Monstre

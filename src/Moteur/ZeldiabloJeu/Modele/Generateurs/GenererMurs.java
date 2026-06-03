@@ -53,8 +53,8 @@ public class GenererMurs {
                     y2 = y1 + distance;
                 }
 
-                for (int i = x1 - 21; i < x2 + 21; i+=3) {
-                    for (int j = y1 - 21; j < y2 + 21; j+=3) {
+                for (int i = x1 - 21; i < x2 + 21; i+=15) {
+                    for (int j = y1 - 21; j < y2 + 21; j+=15) {
                         for (Element elt : elements2.getElements()) {
                             if (elt.estDedans(i,j,20)){
                                 possible = false;

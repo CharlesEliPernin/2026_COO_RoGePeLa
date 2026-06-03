@@ -18,45 +18,58 @@ public class JeuPerso implements Jeu {
     private Amulette amulette;
     private Depot depot;
 
-    public JeuPerso(){
+    public JeuPerso() {
         this.all = new ListeElements();
         this.perso = new Personnage();
         this.murs = GenererMurs.genererLimite();
-        this.murs = ListeElements.concat(murs,GenererMurs.genererMurs(70,murs,this.perso));
-        this.all = ListeElements.concat(all,murs);
+        this.murs = ListeElements.concat(murs, GenererMurs.genererMurs(70, murs, this.perso));
+        this.all = ListeElements.concat(all, murs);
         this.amulette = GenererAmulette.genererAmulette(all, this.perso);
         this.all.ajouterElement(amulette);
         this.depot = GenererDepot.genererDepot(all, this.perso);
         this.all.ajouterElement(depot);
-        this.monstres = GenererMonstre.genererMonstre(10,all, this.perso);
-        this.all = ListeElements.concat(monstres,all);
-        this.casesPieges = GenererCasePiege.genererCasePiege(20,all, this.perso);
-        this.all = ListeElements.concat(all,casesPieges);
+        this.monstres = GenererMonstre.genererMonstre(10, all, this.perso);
+        this.all = ListeElements.concat(monstres, all);
+        this.casesPieges = GenererCasePiege.genererCasePiege(20, all, this.perso);
+        this.all = ListeElements.concat(all, casesPieges);
     }
 
-    public void evoluer(Commande c){
+    public void evoluer(Commande c) {
         perso.deplacer(c, all);
 
 
     }
 
-    public void evoluerMonstre(){
-//        for(Element m :  this.monstres.getElements()){
-//            Monstre monstre = (Monstre)m;
-//            ArrayList<Couple> liste =  CalculChemin.calculerChemin(this.perso,monstre,this.all);
-//            ((Monstre) m).deplacer(Deplacement.allerVers(liste.getFirst(),monstre),all);
-//        }
+    public void evoluerMonstre() {
+        try {
+            Thread.sleep(20);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        for (Element m : this.monstres.getElements()) {
+            Monstre monstre = (Monstre) m;
+            String[] tab = new String[]{"haut", "bas", "gauche", "droite"};
+            int dir = (int) (Math.random() * 4);
+            for (int i = 0; i < 2; i++) {
+                if (monstre.estVivant()) {
+                    monstre.deplacer(tab[dir], all);
+                }
+            }
+        }
     }
 
-    public boolean etreFini(){
+
+    public boolean etreFini() {
         return !perso.estVivant() || depot.estDepose();
     }
 
-    public Personnage getPerso(){
+    public Personnage getPerso() {
         return this.perso;
     }
 
-    public ListeElements getMurs() { return this.murs;}
+    public ListeElements getMurs() {
+        return this.murs;
+    }
 
     public ListeElements getMonstres() {
         return monstres;
@@ -70,8 +83,9 @@ public class JeuPerso implements Jeu {
         return amulette;
     }
 
-    public Element getDepot() {return depot;}
-
+    public Element getDepot() {
+        return depot;
+    }
 
 
 }
