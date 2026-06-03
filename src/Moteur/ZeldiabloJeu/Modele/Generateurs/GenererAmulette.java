@@ -1,10 +1,14 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.Amulette;
+import Moteur.ZeldiabloJeu.Modele.Couple;
+import Moteur.ZeldiabloJeu.Modele.Element;
+import Moteur.ZeldiabloJeu.Modele.ListeElements;
 
 public class GenererAmulette {
 
-    public static Amulette genererAmulette(ListeElements totalElements,Element perso){
+    public static Amulette genererAmulette(ListeElements totalElements, Element perso){
         ListeElements elements = new ListeElements();
 
         for (Element elt : totalElements.getElements()) {

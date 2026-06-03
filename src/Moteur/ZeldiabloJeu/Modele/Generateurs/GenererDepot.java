@@ -1,10 +1,11 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererDepot {
 
-    public static Depot genererDepot(ListeElements totalElements,Element perso){
+    public static Depot genererDepot(ListeElements totalElements, Element perso){
         ListeElements elements = new ListeElements();
 
         for (Element elt : totalElements.getElements()) {

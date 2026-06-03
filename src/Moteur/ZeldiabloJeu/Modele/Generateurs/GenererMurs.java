@@ -1,6 +1,9 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.Couple;
+import Moteur.ZeldiabloJeu.Modele.ListeElements;
+import Moteur.ZeldiabloJeu.Modele.Mur;
 
 public class GenererMurs {
     public static ListeElements genererLimite() {

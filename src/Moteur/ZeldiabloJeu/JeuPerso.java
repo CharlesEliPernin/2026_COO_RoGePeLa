@@ -1,6 +1,7 @@
 package Moteur.ZeldiabloJeu;
 
 import Moteur.ZeldiabloJeu.Modele.*;
+import Moteur.ZeldiabloJeu.Modele.Generateurs.*;
 import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
 

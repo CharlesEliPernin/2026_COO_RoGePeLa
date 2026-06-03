@@ -1,9 +1,10 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererCasePiege {
-    public static ListeElements genererCasePiege(int nbCases,ListeElements totalElements,Element perso) {
+    public static ListeElements genererCasePiege(int nbCases, ListeElements totalElements, Element perso) {
         ListeElements elements = new ListeElements();
 
         ListeElements elements2 = new ListeElements();
