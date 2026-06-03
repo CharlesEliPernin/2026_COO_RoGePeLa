@@ -93,8 +93,13 @@ public class DessinPerso implements DessinJeu {
         if (jeu.etreFini()) {
             g.setFont(new Font("Serif", Font.BOLD, 100));
             g.setColor(Color.BLACK);
-            // gameOver
-            g.drawString("GAME OVER", MainPerso.WIDTH / 2, MainPerso.HEIGHT / 2);
+            if (!perso.estVivant()) {
+                // gameOver
+                g.drawString("GAME OVER", MainPerso.WIDTH / 2, MainPerso.HEIGHT / 2);
+            } else {
+                // Victory
+                g.drawString("VICTORY", MainPerso.WIDTH / 2, MainPerso.HEIGHT / 2);
+            }
         }
 
         //affichage
