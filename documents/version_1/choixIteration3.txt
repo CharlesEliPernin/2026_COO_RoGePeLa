@@ -1,0 +1,5 @@
+ITERATION 3
+
+choix:
+- 1.9 Génération automatique de labyrinthe
+- 2.4 Monstres au comportement intelligent

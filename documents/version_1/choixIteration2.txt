@@ -1,0 +1,5 @@
+ITERATION 2
+
+choix:
+- 6.4 Fin du jeu, victoire -> implique acquisition de l'amulette(6.3), Victoire du héros (6.2)
+- 1.5 Case piege -> implique points de vie/game over/subir degats aussi pour les monstres(6.1)

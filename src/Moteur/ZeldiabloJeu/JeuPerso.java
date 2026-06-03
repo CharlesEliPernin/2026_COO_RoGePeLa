@@ -1,6 +1,7 @@
 package Moteur.ZeldiabloJeu;
 
 import Moteur.ZeldiabloJeu.Modele.*;
+import Moteur.ZeldiabloJeu.Modele.Generateurs.*;
 import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
 
@@ -20,13 +21,13 @@ public class JeuPerso implements Jeu {
         this.perso = new Personnage();
         this.murs = GenererMurs.genererLimite();
         this.all = ListeElements.concat(all,murs);
-        this.amulette = GenererAmulette.genererAmulette(all,perso);
+        this.amulette = GenererAmulette.genererAmulette(all, this.perso);
         this.all.ajouterElement(amulette);
-        this.depot = GenererDepot.genererDepot(all,perso);
+        this.depot = GenererDepot.genererDepot(all, this.perso);
         this.all.ajouterElement(depot);
-        this.monstres = GenererMonstre.genererMonstre(40,all,perso);
+        this.monstres = GenererMonstre.genererMonstre(40,all, this.perso);
         this.all = ListeElements.concat(monstres,all);
-        this.casesPieges = GenererCasePiege.genererCasePiege(20,all,perso);
+        this.casesPieges = GenererCasePiege.genererCasePiege(20,all, this.perso);
         this.all = ListeElements.concat(all,casesPieges);
     }
 

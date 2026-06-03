@@ -1,16 +1,16 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererMonstre {
     /**
      * methode qui permet de generer un monstre
      * @param nbMonstre nombre de monstre a generer
      * @param totalElements liste des elements du jeu
-     * @param perso personnage du jeu
      * @return liste des elements du jeu avec les monstres
      */
-    public static ListeElements genererMonstre(int nbMonstre,ListeElements totalElements,Element perso){
+    public static ListeElements genererMonstre(int nbMonstre, ListeElements totalElements, Personnage personnage){
         ListeElements elements = new ListeElements();
 
         ListeElements elements2 = new ListeElements();
@@ -18,14 +18,16 @@ public class GenererMonstre {
         for (Element elt : totalElements.getElements()) {
             elements2.ajouterElement(elt);
         }
-        elements2.ajouterElement(perso);
+
+        elements2.ajouterElement(personnage);
+
         boolean possible = false;
         for (int i = 0; i < nbMonstre; i++) {
             possible = false;
             int x1=0,y1=0,x2=0,y2=0;
             while (! possible) {
                 possible = true;
-                x1 = (int) (Math.random() * (MainPerso.WIDTH-Monstre.TAILLE_MONSTRE));
+                x1 = (int) (Math.random() * (MainPerso.WIDTH- Monstre.TAILLE_MONSTRE));
                 y1 = (int) (Math.random() * (MainPerso.HEIGHT-Monstre.TAILLE_MONSTRE));
                 x2 = x1 + Monstre.TAILLE_MONSTRE;
                 y2 = y1 + Monstre.TAILLE_MONSTRE;
