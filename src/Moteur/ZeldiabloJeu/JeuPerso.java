@@ -18,13 +18,13 @@ public class JeuPerso implements Jeu {
     public JeuPerso(){
         this.all = new ListeElements();
         this.perso = new Personnage();
-        this.murs = Mur.genererLimite();
+        this.murs = GenererMurs.genererLimite();
         this.all = ListeElements.concat(all,murs);
         this.amulette = GenererAmulette.genererAmulette(all,perso);
         this.all.ajouterElement(amulette);
         this.depot = GenererDepot.genererDepot(all,perso);
         this.all.ajouterElement(depot);
-        this.monstres = Monstre.genererMonstre(40,all,perso);
+        this.monstres = GenererMonstre.genererMonstre(40,all,perso);
         this.all = ListeElements.concat(monstres,all);
         this.casesPieges = GenererCasePiege.genererCasePiege(20,all,perso);
         this.all = ListeElements.concat(all,casesPieges);

@@ -18,13 +18,14 @@ public class GenererAmulette {
         while (!possible) {
             int x1=0,y1=0,x2=0,y2=0;
             possible = true;
-            x1 = (int) (Math.random() * (MainPerso.WIDTH-80- Amulette.TAILLE_AMULETTE));
-            y1 = (int) (Math.random() * (MainPerso.HEIGHT-80- Amulette.TAILLE_AMULETTE));
+            x1 = (int) (Math.random() * (MainPerso.WIDTH- Amulette.TAILLE_AMULETTE));
+            y1 = (int) (Math.random() * (MainPerso.HEIGHT- Amulette.TAILLE_AMULETTE));
             x2 = x1 + Amulette.TAILLE_AMULETTE;
             y2 = y1 + Amulette.TAILLE_AMULETTE;
 
             for (Element elt : elements.getElements()) {
-                if (elt.estDedans(x1, y1, Amulette.TAILLE_AMULETTE) || elt.estDedans(x2, y2,Amulette.TAILLE_AMULETTE) ) {
+                if (elt.estDedans(x1, y1, Amulette.TAILLE_AMULETTE) || elt.estDedans(x2, y2,Amulette.TAILLE_AMULETTE)
+                        || (x1>=40 && x1<= MainPerso.WIDTH-40 && y1>=40 && y1<= MainPerso.HEIGHT-40)) {
                     possible = false;
                     break;
                 }
