@@ -19,6 +19,8 @@ public class Contact {
             }
         } else if (elt instanceof Amulette amulette){
             j.setAmulette(true);
+        } else if(elt instanceof Depot depot){
+            depot.depose(j);
         }
 
     }

@@ -13,6 +13,7 @@ public class JeuPerso implements Jeu {
     private ListeElements casesPieges;
     private ListeElements all;
     private Amulette amulette;
+    private Depot depot;
 
     public JeuPerso(){
         this.all = new ListeElements();
@@ -21,6 +22,8 @@ public class JeuPerso implements Jeu {
         this.all = ListeElements.concat(all,murs);
         this.amulette = GenererAmulette.genererAmulette(all,perso);
         this.all.ajouterElement(amulette);
+        this.depot = GenererDepot.genererDepot(all,perso);
+        this.all.ajouterElement(depot);
         this.monstres = Monstre.genererMonstre(40,all,perso);
         this.all = ListeElements.concat(monstres,all);
         this.casesPieges = GenererCasePiege.genererCasePiege(20,all,perso);
@@ -32,7 +35,7 @@ public class JeuPerso implements Jeu {
     }
 
     public boolean etreFini(){
-        return !perso.estVivant();
+        return !perso.estVivant() || depot.estDepose();
     }
 
     public Personnage getPerso(){
@@ -53,6 +56,7 @@ public class JeuPerso implements Jeu {
         return amulette;
     }
 
+    public Element getDepot() {return depot;}
 
 
 
