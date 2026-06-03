@@ -8,6 +8,7 @@ import Moteur.moteurJeu.Commande;
  */
 public class Monstre extends Vivant{
     public static final int TAILLE_MONSTRE = 20;
+    private Couple positionMonstre;
     /**
      * constructeur
      * @param c1 1er couple de coordonnees
@@ -15,6 +16,7 @@ public class Monstre extends Vivant{
      */
     public Monstre(Couple c1, Couple c2){
         super(c1,c2,5,1);
+        this.positionMonstre = c1;
     }
 
 

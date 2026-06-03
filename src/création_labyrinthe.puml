@@ -8,6 +8,13 @@ class Amulette {
     + Amulette(c1 : Couple, c2 : Couple, tag : String)
 }
 
+class CalculChemin {
+    + calculerChemin(p : Personnage, m : Monstre) : ArrayList<Couple>
+    - focus(p : Personnage, m :  Monstre) : String
+    + focusDG(p : Personnage, m : Monstre) : String
+    + focusHB(p : Personnage, m : Monstre) : String
+}
+
 class CasePiegee {
     - active : boolean
     + CasePiegee(couple1 : Couple, couple2 : Couple)
@@ -16,7 +23,7 @@ class CasePiegee {
 }
 
 class Contact {
-    + contact(elt : Element, j : Personnage) : void
+    + contact(elt : Element, v : Vivant) : void
 }
 
 class Couple {
@@ -33,6 +40,9 @@ class Deplacement {
     + deplacementPossible(p : Personnage,
     elements : ListeElements, direction : String,
     taille : int) : int
+    + deplacementVersMur(m : Monstre, p : Personnage,
+    elements : ListeElements, direction : String, taille
+     : int) : int
 }
 
 class Depot {
@@ -79,6 +89,8 @@ class GenererMonstre {
 
 class GenererMurs {
     + genererLimite() : ListeElements
+    + genererMurs(nbMurs : int, totalElements :
+    ListeElements, personnage : p) : ListeElements
 }
 
 class JeuPerso {
@@ -88,7 +100,7 @@ class JeuPerso {
     - casePieges : ListeElements
     - all : ListeElements
     - amulette : Amulette
-    -depot : Depot
+    - depot : Depot
     + JeuPerso()
     + evoluer(c : Commande) : void
     + etreFini() : boolean
@@ -110,8 +122,11 @@ class ListeElements {
 
  class Monstre {
      + TAILLE_MONSTRE : int
+     - positionMonstre : Couple
      + Monstre(c1 : Couple, c2 : Couple)
      + deplacer(c : Commande, elements : ListeElements) : void
+     + getX() : int
+     + getY() : int
  }
 
  class Mur {
@@ -129,7 +144,6 @@ class Personnage {
     - positionPerso : Couple
     + TAILLE_PERSO : int
     - possedeAmulette : boolean
-    - vie : int
     + Personnage()
     + deplacer(c : Commande, elements : ListeElements) : void
     + getX() : int
@@ -149,7 +163,8 @@ abstract class Vivant <<abstract>> {
     + setVie(vie : int) : void
     + setDegats(degats : int) : void
     + estVivant() : boolean
-    + getDegats(i : int) : int
+    + getX() : int
+    + getY() : int
 }
 
 ' Relations entre les class
@@ -158,11 +173,11 @@ abstract class Vivant <<abstract>> {
 Amulette --|> Objet
 Depot --|> Objet
 
-' Monstre extends vers Vivant
+' Monstre et Personnage extends vers Vivant
 Monstre --|> Vivant
 Personnage --|> Vivant
 
-' Element possède de 0 à plusieurs Couples
+' Element possède de 2 Couples
 Element "1" --> "2" Couple
 
 ' Mur, CasePiegee, Objet et Vivant extends vers Element
@@ -171,15 +186,23 @@ CasePiegee --|> Element
 Objet --|> Element
 Vivant --|> Element
 
-' ListeElement est liée à Element
+' ListeElements possede plusieurs Element
 ListeElements "1" --> "0..*" Element
 
-' JeuPerso contient 1 Personnage et plusieurs listeElements
+' JeuPerso contient 1 Personnage, 4 ListeElements, 1 Amulette et 1 Depot
 JeuPerso "1" --> "1" Personnage
 JeuPerso "1" --> "4" ListeElements
+JeuPerso "1" --> "1" Amulette
+JeuPerso "1" --> "1" Depot
 
 ' DessinPerso utilise JeuPerso
 DessinPerso "1" --> "1" JeuPerso
 
+' les class generer sont liés à leur class generation
+GenererAmulette --> Amulette
+GenererDepot --> Depot
+GenererCasePiege --> CasePiegee
+GenererMonstre --> Monstre
+GenererMurs --> Mur
 
 @enduml
