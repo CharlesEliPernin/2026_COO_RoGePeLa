@@ -11,13 +11,12 @@ public class Personnage extends Vivant{
     public static final int TAILLE_PERSO = 20;
     private boolean possedeAmulette;
 
-    private int vie;
+
     /**
      * Constructeur qui initialise les coordonnées du personnage par défaut à (500,360)
      */
     public Personnage(){
         super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO),5,3);
-        this.vie = 5;
         this.possedeAmulette = false;
     }
 
@@ -40,7 +39,6 @@ public class Personnage extends Vivant{
             this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE_PERSO));
         } if (c.bas){
             this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE_PERSO));
-
         }
     }
 
