@@ -48,8 +48,12 @@ public class DessinPerso implements DessinJeu {
         g.setColor(Color.RED);
         for (Element elt : jeu.getMonstres().getElements()) {
             if(((Monstre)elt).estVivant()){
-                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
+                g.fillOval(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), Monstre.TAILLE_MONSTRE, Monstre.TAILLE_MONSTRE );
                 g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
+            } else {
+                for (Couple c : ((Monstre) elt).getSang()) {
+                    g.drawOval(c.getX(), c.getY(), 2, 2);
+                }
             }
 
         }
@@ -60,8 +64,10 @@ public class DessinPerso implements DessinJeu {
                 g.setColor(new Color(122, 90, 26));
                 g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
             } else {
-                g.setColor(new Color(122, 90, 100, 50));
-                g.fillRect(elt.getCouples()[0].getX(), elt.getCouples()[0].getY(), elt.getCouples()[1].getX() - elt.getCouples()[0].getX(), elt.getCouples()[1].getY() - elt.getCouples()[0].getY());
+                g.setColor(Color.RED);
+                for(Couple c : ((CasePiegee) elt).getSang()){
+                    g.drawOval(c.getX(), c.getY(), 2, 2);
+                }
             }
         }
 
@@ -83,12 +89,15 @@ public class DessinPerso implements DessinJeu {
 
         // dessine le joueur
         g.setColor(Color.blue);
-        g.fillOval(perso.getX(), perso.getY(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
-        g.setColor(Color.BLACK);
-        if (perso.getY() <= 25) {
-            g.setColor(Color.WHITE);
+        if (perso.estVivant()) {
+            g.fillOval(perso.getX(), perso.getY(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
+            g.setColor(Color.BLACK);
+            if (perso.getY() <= 25) {
+                g.setColor(Color.WHITE);
+            }
+            g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
         }
-        g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
+
 
         if (jeu.etreFini()) {
             g.setColor(Color.WHITE);

@@ -2,23 +2,39 @@ package Moteur.ZeldiabloJeu.Modele;
 
 import Moteur.moteurJeu.Commande;
 
+import java.util.ArrayList;
+
 public abstract class Vivant extends Element{
     private int vie, degats;
+    private ArrayList<Couple> sang;
 
 
     public Vivant(Couple couple1, Couple couple2, int vie, int degats){
         super(couple1,couple2);
         this.vie = vie;
         this.degats = degats;
+        this.sang = new ArrayList<>();
     }
 
     public abstract void deplacer(Commande c, ListeElements elements);
 
-    public void subirDegat(int i){
-        this.vie -= i;
-        if(this.vie < 0){
+    public void subirDegat(int d){
+        this.vie -= d;
+        if(this.vie <= 0){
             this.vie = 0;
+            for (int i = this.getCouples()[0].getX(); i<this.getCouples()[1].getX(); i++){
+                for (int j = this.getCouples()[0].getY(); j<this.getCouples()[1].getY(); j++){
+                    double hasard = Math.random();
+                    if (hasard <= 0.33){
+                        sang.add(new Couple(i, j));
+                    }
+                }
+            }
         }
+    }
+
+    public ArrayList<Couple> getSang() {
+        return sang;
     }
 
 
