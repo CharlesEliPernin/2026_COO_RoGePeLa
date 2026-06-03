@@ -26,6 +26,19 @@ public class Monstre extends Vivant{
 
     }
 
+    public void deplacer(String dir,ListeElements elements){
+        //On prévoit de modifier les coordonnées en fonction de la commande
+        if(dir.equals("droite")){
+            this.positionMonstre.setX(this.positionMonstre.getX()+Deplacement.deplacementPossible(this,elements,"droite",TAILLE_MONSTRE));
+        } if(dir.equals("gauche")){
+            this.positionMonstre.setX(this.positionMonstre.getX()-Deplacement.deplacementPossible(this,elements,"gauche",TAILLE_MONSTRE));
+        } if (dir.equals("haut")){
+            this.positionMonstre.setY(this.positionMonstre.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE_MONSTRE));
+        } if (dir.equals("bas")){
+            this.positionMonstre.setY(this.positionMonstre.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE_MONSTRE));
+        }
+    }
+
     @Override
     public int getX() {
         return this.getCouples()[0].getX();
@@ -33,5 +46,12 @@ public class Monstre extends Vivant{
     @Override
     public int getY() {
         return this.getCouples()[0].getY();
+    }
+
+    public void setY(int y){
+        this.getCouples()[0].setY(y);
+    }
+    public void setX(int x){
+        this.getCouples()[0].setX(x);
     }
 }

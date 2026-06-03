@@ -15,7 +15,8 @@ public interface Jeu {
 	 *            commande utilisateur
 	 */
 	public void evoluer(Commande commandeUser);
-	
+
+	public void evoluerMonstre();
 	/**
 	 * @return true si et seulement si le jeu est fini
 	 */

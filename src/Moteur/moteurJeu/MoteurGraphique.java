@@ -52,6 +52,13 @@ public class MoteurGraphique {
 			Commande c = controle.getCommande();
 			// fait evoluer le jeu
 			this.jeu.evoluer(c);
+
+
+
+//			this.jeu.evoluerMonstre();
+
+
+
 			// affiche le jeu
 			this.gui.dessiner();
 			// met en attente

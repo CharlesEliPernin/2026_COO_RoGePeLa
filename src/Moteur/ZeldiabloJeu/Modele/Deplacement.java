@@ -151,6 +151,20 @@ public class Deplacement {
     }
 
 
+    public static String allerVers(Couple c, Monstre m){
+        String res = "";
+        if(c.getX() == m.getX() && c.getY() > m.getY()){
+            res = "bas";
+        }else if(c.getX() == m.getX() && c.getY() < m.getY()){
+            res = "haut";
+        }else if(c.getX() > m.getX() && c.getY() == m.getY()){
+            res = "droite";
+        }else if(c.getX() < m.getX() && c.getY() == m.getY()){
+            res = "gauche";
+        }
+        return res;
+    }
+
 
 
 }

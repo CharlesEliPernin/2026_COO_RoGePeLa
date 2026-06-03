@@ -5,6 +5,8 @@ import Moteur.ZeldiabloJeu.Modele.Generateurs.*;
 import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
 
+import java.util.ArrayList;
+
 public class JeuPerso implements Jeu {
 
 
@@ -34,10 +36,16 @@ public class JeuPerso implements Jeu {
 
     public void evoluer(Commande c){
         perso.deplacer(c, all);
+
+
     }
 
-    public void evoluerMonstre(Commande c){
-
+    public void evoluerMonstre(){
+//        for(Element m :  this.monstres.getElements()){
+//            Monstre monstre = (Monstre)m;
+//            ArrayList<Couple> liste =  CalculChemin.calculerChemin(this.perso,monstre,this.all);
+//            ((Monstre) m).deplacer(Deplacement.allerVers(liste.getFirst(),monstre),all);
+//        }
     }
 
     public boolean etreFini(){
