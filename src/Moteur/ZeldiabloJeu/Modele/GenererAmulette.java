@@ -37,4 +37,6 @@ public class GenererAmulette {
         }
         return amulette;
     }
+
+
 }

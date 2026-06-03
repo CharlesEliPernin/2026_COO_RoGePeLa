@@ -72,7 +72,13 @@ public class DessinPerso implements DessinJeu {
             g.fillOval(amulette.getCouples()[0].getX(), amulette.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
         } else {
             g.fillOval(perso.getX()+Personnage.TAILLE_PERSO, perso.getY()-Personnage.TAILLE_PERSO/2, 12,12);
+            g.setColor(new Color(0,255,0,100));
+            Depot depot = (Depot) jeu.getDepot();
+            g.fillOval(depot.getCouples()[0].getX(), depot.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
         }
+
+        //dessine depot
+
 
 
         // dessine le joueur
