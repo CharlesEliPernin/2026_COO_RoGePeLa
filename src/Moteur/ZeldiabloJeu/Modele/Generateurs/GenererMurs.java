@@ -4,6 +4,7 @@ import Moteur.MainPerso;
 import Moteur.ZeldiabloJeu.Modele.Couple;
 import Moteur.ZeldiabloJeu.Modele.ListeElements;
 import Moteur.ZeldiabloJeu.Modele.Mur;
+import Moteur.ZeldiabloJeu.Modele.Personnage;
 
 public class GenererMurs {
     public static ListeElements genererLimite() {
@@ -19,5 +20,10 @@ public class GenererMurs {
         elements.ajouterElement(lBas);
         return elements;
 
+    }
+
+    public static ListeElements genererMurs(int nbMurs, ListeElements elements, Personnage j) {
+        ListeElements murs = new ListeElements();
+        return murs;
     }
 }

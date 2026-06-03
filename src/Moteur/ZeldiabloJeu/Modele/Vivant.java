@@ -34,9 +34,10 @@ public abstract class Vivant extends Element{
      * getter degats
      * @return degats du monstre
      */
-    public int getDegats() {
-        return degats;
+    public int getDegats(){
+        return this.degats;
     }
+
 
     /**
      * setter vie
@@ -58,9 +59,7 @@ public abstract class Vivant extends Element{
         return this.vie > 0;
     }
 
-    public int getDegats(int i){
-        return this.degats;
-    }
+
 
 
 
