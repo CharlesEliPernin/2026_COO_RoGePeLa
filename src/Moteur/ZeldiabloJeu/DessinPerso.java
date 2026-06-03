@@ -91,6 +91,8 @@ public class DessinPerso implements DessinJeu {
         g.drawString(Integer.toString(perso.getVie()), perso.getX(), perso.getY());
 
         if (jeu.etreFini()) {
+            g.setColor(Color.WHITE);
+            g.fillRect(MainPerso.WIDTH /2 -30, MainPerso.HEIGHT/3, MainPerso.WIDTH/2,MainPerso.HEIGHT/4);
             g.setFont(new Font("Serif", Font.BOLD, 100));
             g.setColor(Color.BLACK);
             if (!perso.estVivant()) {

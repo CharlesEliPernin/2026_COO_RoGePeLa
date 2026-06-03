@@ -7,7 +7,7 @@ import Moteur.moteurJeu.Commande;
  * monstre
  */
 public class Monstre extends Vivant{
-    public static final int TAILLE_MONSTRE = 40;
+    public static final int TAILLE_MONSTRE = 20;
     /**
      * constructeur
      * @param c1 1er couple de coordonnees
