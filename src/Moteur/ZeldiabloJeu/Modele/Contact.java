@@ -17,6 +17,8 @@ public class Contact {
                     monstre.setTraversable(true);
                 }
             }
+        } else if (elt instanceof Amulette amulette){
+            j.setAmulette(true);
         }
 
     }

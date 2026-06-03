@@ -35,7 +35,7 @@ public class DessinPerso implements DessinJeu {
         Graphics2D g = (Graphics2D) image.getGraphics();
 
         // dessine l'image a afficher avec les primitives de graphics2D
-
+        Personnage perso = jeu.getPerso();
 
         //dessine les murs
         g.setColor(Color.BLACK);
@@ -67,13 +67,16 @@ public class DessinPerso implements DessinJeu {
 
         //dessine l'amulette
         g.setColor(Color.GREEN);
-        Amulette amulette = (Amulette) jeu.getAmulette();
-        g.fillOval(amulette.getCouples()[0].getX(), amulette.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
+        if (!perso.getAmulette()) {
+            Amulette amulette = (Amulette) jeu.getAmulette();
+            g.fillOval(amulette.getCouples()[0].getX(), amulette.getCouples()[0].getY(), Amulette.TAILLE_AMULETTE, Amulette.TAILLE_AMULETTE);
+        } else {
+            g.fillOval(perso.getX()+Personnage.TAILLE_PERSO, perso.getY()-Personnage.TAILLE_PERSO/2, 12,12);
+        }
 
 
         // dessine le joueur
         g.setColor(Color.blue);
-        Personnage perso = jeu.getPerso();
         g.fillOval(perso.getX(), perso.getY(), Personnage.TAILLE_PERSO, Personnage.TAILLE_PERSO);
         g.setColor(Color.BLACK);
         if (perso.getY() <= 25) {

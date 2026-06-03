@@ -9,7 +9,7 @@ public class Personnage extends Vivant{
     public static final Couple INITIAL = new Couple(500,360);
     private Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
     public static final int TAILLE_PERSO = 20;
-
+    private boolean possedeAmulette;
 
     private int vie;
     /**
@@ -18,6 +18,7 @@ public class Personnage extends Vivant{
     public Personnage(){
         super(Personnage.INITIAL,new Couple(500+TAILLE_PERSO,360+TAILLE_PERSO),5,3);
         this.vie = 5;
+        this.possedeAmulette = false;
     }
 
 
@@ -49,7 +50,13 @@ public class Personnage extends Vivant{
     public int getY(){
         return this.positionPerso.getY();
     }
+    public boolean getAmulette(){
+        return this.possedeAmulette;
+    }
 
+    public void setAmulette(boolean amulette){
+        this.possedeAmulette = amulette;
+    }
 
 
 
