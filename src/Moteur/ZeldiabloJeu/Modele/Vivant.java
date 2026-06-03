@@ -14,8 +14,8 @@ public abstract class Vivant extends Element{
 
     public abstract void deplacer(Commande c, ListeElements elements);
 
-    public void subirDegat(){
-        this.vie -= 1;
+    public void subirDegat(int i){
+        this.vie -= i;
         if(this.vie < 0){
             this.vie = 0;
         }
@@ -53,6 +53,15 @@ public abstract class Vivant extends Element{
     public void setDegats(int degats) {
         this.degats = degats;
     }
+
+    public boolean estVivant(){
+        return this.vie > 0;
+    }
+
+    public int getDegats(int i){
+        return this.degats;
+    }
+
 
 
 

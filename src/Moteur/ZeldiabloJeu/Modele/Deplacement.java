@@ -21,11 +21,11 @@ public class Deplacement {
                     // Teste en avançant pixel par pixel vers la droite
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x + i, y, taille)) {
+                            Contact.contact(elt, p);
                             if (!elt.estTraversable()) {
                                 distanceMax = i - 1;
                                 break;
                             }
-                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -36,11 +36,11 @@ public class Deplacement {
                     // Teste en avançant pixel par pixel vers la gauche
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x - i, y, taille)) {
+                            Contact.contact(elt, p);
                             if (!elt.estTraversable()) {
                                 distanceMax = i - 1;
                                 break;
                             }
-                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -51,11 +51,11 @@ public class Deplacement {
                     // Teste en avançant pixel par pixel vers le bas
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x, y + i, taille)) {
+                            Contact.contact(elt, p);
                             if (!elt.estTraversable()) {
                                 distanceMax = i - 1;
                                 break;
                             }
-                            Contact.contact(elt, p);
                         }
                     }
                 }
@@ -66,11 +66,11 @@ public class Deplacement {
                     // Teste en avançant pixel par pixel vers le haut
                     for (int i = 1; i <= distanceMax; i++) {
                         if (elt.estDedans(x, y - i, taille)) {
+                            Contact.contact(elt, p);
                             if (!elt.estTraversable()) {
                                 distanceMax = i - 1;
                                 break;
                             }
-                            Contact.contact(elt, p);
                         }
                     }
                 }

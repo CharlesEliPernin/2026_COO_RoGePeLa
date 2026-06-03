@@ -31,7 +31,7 @@ public class JeuPerso implements Jeu {
     }
 
     public boolean etreFini(){
-        return perso.getVie()==0;
+        return !perso.estVivant();
     }
 
     public Personnage getPerso(){
