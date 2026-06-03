@@ -34,7 +34,7 @@ public class GenererMurs {
 
         boolean possible = false;
         while (murs.getElements().size() < nbMurs) {
-            System.out.println(murs.getElements().size());
+
             possible = false;
             double direction = Math.random();
 
