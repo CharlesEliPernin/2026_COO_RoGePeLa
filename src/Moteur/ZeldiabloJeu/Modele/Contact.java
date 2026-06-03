@@ -1,26 +1,32 @@
 package Moteur.ZeldiabloJeu.Modele;
 
 public class Contact {
-    public static void contact(Element elt, Personnage j){
+    public static void contact(Element elt, Vivant v){
 
         if (elt instanceof CasePiegee casePiegee){
             if(casePiegee.getActive()){
-                j.subirDegat(1);
+                v.subirDegat(1);
                 casePiegee.activer();
             }
         }else if (elt instanceof Monstre monstre){
 
             if(monstre.estVivant()){
-                j.subirDegat(monstre.getDegats());
-                monstre.subirDegat(j.getDegats());
+                v.subirDegat(monstre.getDegats());
+                monstre.subirDegat(v.getDegats());
                 if(!monstre.estVivant()){
                     monstre.setTraversable(true);
                 }
             }
         } else if (elt instanceof Amulette amulette){
-            j.setAmulette(true);
+            if(v instanceof Personnage personnage){
+                personnage.setAmulette(true);
+            }
+
         } else if(elt instanceof Depot depot){
-            depot.depose(j);
+            if(v instanceof Personnage personnage){
+                depot.depose(personnage);
+            }
+
         }
 
     }

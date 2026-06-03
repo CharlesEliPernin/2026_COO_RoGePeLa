@@ -33,13 +33,13 @@ public class Personnage extends Vivant{
     public void deplacer(Commande c, ListeElements elements){
         //On prévoit de modifier les coordonnées en fonction de la commande
         if(c.droite){
-            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this,elements,"droite",TAILLE_PERSO/2));
-        } else if(c.gauche){
-            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this,elements,"gauche",TAILLE_PERSO/2));
-        } else if (c.haut){
-            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE_PERSO/2));
-        } else if (c.bas){
-            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE_PERSO/2));
+            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this,elements,"droite",TAILLE_PERSO));
+        } if(c.gauche){
+            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this,elements,"gauche",TAILLE_PERSO));
+        } if (c.haut){
+            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE_PERSO));
+        } if (c.bas){
+            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE_PERSO));
 
         }
     }

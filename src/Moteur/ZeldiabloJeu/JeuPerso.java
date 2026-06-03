@@ -34,6 +34,10 @@ public class JeuPerso implements Jeu {
         perso.deplacer(c, all);
     }
 
+    public void evoluerMonstre(Commande c){
+
+    }
+
     public boolean etreFini(){
         return !perso.estVivant() || depot.estDepose();
     }

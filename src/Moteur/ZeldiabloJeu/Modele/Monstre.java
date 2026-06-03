@@ -20,7 +20,16 @@ public class Monstre extends Vivant{
 
 
 
-    public void deplacer(Commande c, ListeElements elements){}
+    public void deplacer(Commande c, ListeElements elements){
 
+    }
 
+    @Override
+    public int getX() {
+        return this.getCouples()[0].getX();
+    }
+    @Override
+    public int getY() {
+        return this.getCouples()[0].getY();
+    }
 }
