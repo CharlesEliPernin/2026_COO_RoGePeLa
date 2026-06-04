@@ -3,7 +3,7 @@ package Moteur.ZeldiabloJeu.Modele;
 import java.util.ArrayList;
 
 /**
- * liste des elements du jeu
+ * liste d'elements
  */
 public class ListeElements {
     /**

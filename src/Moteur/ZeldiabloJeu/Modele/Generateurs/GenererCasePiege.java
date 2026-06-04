@@ -4,6 +4,13 @@ import Moteur.MainPerso;
 import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererCasePiege {
+    /**
+     * methode qui permet de generer des cases piege
+     * @param nbCases nombre de cases piege a generer
+     * @param totalElements liste de tous les elements du jeu
+     * @param j personnage
+     * @return liste des cases piege
+     */
     public static ListeElements genererCasePiege(int nbCases, ListeElements totalElements, Personnage j) {
         ListeElements elements = new ListeElements();
 

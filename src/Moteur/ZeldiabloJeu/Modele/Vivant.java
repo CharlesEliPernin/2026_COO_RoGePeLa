@@ -4,7 +4,14 @@ import Moteur.moteurJeu.Commande;
 
 import java.util.ArrayList;
 
+/**
+ * classe Vivant enfant de Element represente un personnage ou un monstre
+ */
 public abstract class Vivant extends Element{
+    /**
+     * vie, degats
+     * sang permet de placer le graphique du sang lors d'une collision
+     */
     private int vie, degats;
     private ArrayList<Couple> sang;
 

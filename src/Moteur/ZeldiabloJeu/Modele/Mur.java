@@ -3,7 +3,7 @@ package Moteur.ZeldiabloJeu.Modele;
 import Moteur.MainPerso;
 
 /**
- * Classe Mur, permet de definir l'objet mur
+ * Classe Mur
  */
 public class Mur extends Element{
 

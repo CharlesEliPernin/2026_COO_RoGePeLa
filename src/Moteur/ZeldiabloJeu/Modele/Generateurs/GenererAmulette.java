@@ -5,6 +5,12 @@ import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererAmulette {
 
+    /**
+     * methode qui permet de generer une amulette
+     * @param totalElements liste de tous les elements du jeu
+     * @param j personnage
+     * @return amulette
+     */
     public static Amulette genererAmulette(ListeElements totalElements, Personnage j){
         ListeElements elements = new ListeElements();
 

@@ -19,6 +19,9 @@ public class CasePiegee extends Element{
         this.sang = new ArrayList<Couple>();
     }
 
+    /**
+     * active la case piegee, dis aussi ou placer le sang lors de la collision
+     */
     public void activer(){
         this.active = false;
         for (int i = this.getCouples()[0].getX(); i<this.getCouples()[1].getX(); i++){
@@ -31,10 +34,18 @@ public class CasePiegee extends Element{
         }
     }
 
+    /**
+     *
+     * @return vrai si la case piegee est active faux sinon
+     */
     public boolean getActive(){
         return this.active;
     }
 
+    /**
+     *
+     * @return liste des couples qui contient les coordonnees du sang
+     */
     public ArrayList<Couple> getSang(){
         return this.sang;
     }

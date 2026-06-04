@@ -7,7 +7,6 @@ public class Deplacement {
     /**
      * Retourne la distance maximale en pixels qu'on peut avancer dans une direction
      * sans entrer en collision avec les obstacles
-     *
      * @param v         personnage
      * @param elements  liste des obstacles
      * @param direction direction du déplacement ("droite", "gauche", "haut", "bas")

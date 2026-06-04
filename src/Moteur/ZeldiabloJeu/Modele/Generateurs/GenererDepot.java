@@ -5,6 +5,12 @@ import Moteur.ZeldiabloJeu.Modele.*;
 
 public class GenererDepot {
 
+    /**
+     * methode qui permet de generer un depot ou l'amulettedoit etre deposer
+     * @param totalElements liste de tous les elements du jeu
+     * @param j personnage
+     * @return depot
+     */
     public static Depot genererDepot(ListeElements totalElements, Personnage j) {
         ListeElements elements = new ListeElements();
 

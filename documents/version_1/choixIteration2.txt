@@ -3,3 +3,13 @@ ITERATION 2
 choix:
 - 6.4 Fin du jeu, victoire -> implique acquisition de l'amulette(6.3), Victoire du héros (6.2)
 - 1.5 Case piege -> implique points de vie/game over/subir degats aussi pour les monstres(6.1)
+
+bilan:
+des cases pieges apparaissent, mise en place d'un attribut mettant un objet traversable ou non,
+les cases pieges sont traversables et lors de la traversée elles inflingent un degat au personnage
+les collisions avec les monstres ont aussi été créé et elles infligent des degats au personnage et au monstre
+L'affichage des points de vie se fait par un dessin en haut a gauche de chaque entité vivante
+la classe amulette fais partie de l'abstract classe Objet etendant la classe Element, lors de la prise elle disparait et un
+dessin d'amulette apparait en haut a droite du personnage, un depot est generé et VICTORY est affiché si le personnage avec l'amulette
+si le personnage est mort, le jeu est fini et GAME OVER apparait
+

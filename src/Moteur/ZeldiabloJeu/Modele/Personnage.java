@@ -52,24 +52,51 @@ public class Personnage extends Vivant{
         }
     }
 
+    /**
+     *
+     * @return x du premier couple
+     */
     public int getX1(){
         return this.positionPerso.getX();
     }
+
+    /**
+     *
+     * @return y du premier couple
+     */
     public int getY1(){
         return this.positionPerso.getY();
     }
 
+
+    /**
+     *
+     * @return x du deuxieme couple
+     */
     public int getX2(){
         return this.getCouples()[1].getX();
     }
+
+    /**
+     *
+     * @return y du deuxieme couple
+     */
     public int getY2(){
         return this.getCouples()[1].getY();
     }
 
+    /**
+     *
+     * @return vrai si possede amulette, faux sinon
+     */
     public boolean getAmulette(){
         return this.possedeAmulette;
     }
 
+    /**
+     *
+     * @param amulette vrai si possede amulette, faux sinon
+     */
     public void setAmulette(boolean amulette){
         this.possedeAmulette = amulette;
     }

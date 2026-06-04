@@ -36,10 +36,18 @@ public abstract class Element {
         return new Couple[] {c1,c2};
     }
 
+    /**
+     * rend traversable en fonction du boolean donné
+     * @param b true si traversable, false sinon
+     */
     public void setTraversable(boolean b){
         this.estTraversable = b;
     }
 
+    /**
+     * renvoie le boolean de traversable
+     * @return vrai si traversable, faux sinon
+     */
     public boolean estTraversable(){
         return this.estTraversable;
     }

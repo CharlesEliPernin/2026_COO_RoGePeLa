@@ -3,3 +3,6 @@ ITERATION 3
 choix:
 - 1.9 Génération automatique de labyrinthe
 - 2.4 Monstres au comportement intelligent
+
+bilan:
+changement de conception objet, creation de l'abstract classe Vivant, avec les monstres et le personnage etant des enfants de Vivant

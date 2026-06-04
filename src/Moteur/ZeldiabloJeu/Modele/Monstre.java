@@ -25,6 +25,11 @@ public class Monstre extends Vivant{
 
     }
 
+    /**
+     * deplace le monstre selon la direction
+     * @param dir direction du monstre
+     * @param elements liste de tous les elements du jeu
+     */
     public void deplacer(String dir, ListeElements elements) {
         if (dir.equals("droite")) {
             int d = Deplacement.deplacementPossible(this, elements, "droite", TAILLE_MONSTRE);
