@@ -17,10 +17,6 @@ class CasePiegee {
     + getActive() : boolean
 }
 
-class Contact {
-    + contact(elt : Element, v : Vivant) : void
-}
-
 class Couple {
     - x : int
     - y : int
@@ -29,13 +25,6 @@ class Couple {
     + getY() : int
     + setX(x : int) : void
     + setY(y : int) : void
-}
-
-class Deplacement {
-    + deplacementPossible(p : Personnage,
-    elements : ListeElements, direction : String,
-    taille : int) : int
-
 }
 
 class Depot {
@@ -196,5 +185,6 @@ GenererDepot --> Depot
 GenererCasePiege --> CasePiegee
 GenererMonstre --> Monstre
 GenererMurs --> Mur
+GenererAmulette --> Amulette
 
 @enduml
