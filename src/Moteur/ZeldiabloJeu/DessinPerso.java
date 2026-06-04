@@ -67,7 +67,7 @@ public class DessinPerso implements DessinJeu {
                 g.drawString(Integer.toString(((Monstre) elt).getVie()), elt.getCouples()[0].getX(), elt.getCouples()[0].getY());
             } else {
                 for (Couple c : ((Monstre) elt).getSang()) {
-//                    g.drawOval(c.getX(), c.getY(), 2, 2);
+                    g.drawOval(c.getX(), c.getY(), 2, 2);
                 }
             }
 

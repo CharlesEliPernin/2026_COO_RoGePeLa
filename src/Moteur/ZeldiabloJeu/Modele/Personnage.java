@@ -29,16 +29,26 @@ public class Personnage extends Vivant{
      * @param elements La liste des éléments présents dans l'environnement du jeu utilisée pour vérifier
      *                 si le déplacement est possible.
      */
-    public void deplacer(Commande c, ListeElements elements){
-        //On prévoit de modifier les coordonnées en fonction de la commande
-        if(c.droite){
-            this.positionPerso.setX(this.positionPerso.getX()+Deplacement.deplacementPossible(this,elements,"droite",TAILLE_PERSO));
-        } if(c.gauche){
-            this.positionPerso.setX(this.positionPerso.getX()-Deplacement.deplacementPossible(this,elements,"gauche",TAILLE_PERSO));
-        } if (c.haut){
-            this.positionPerso.setY(this.positionPerso.getY()-Deplacement.deplacementPossible(this,elements,"haut",TAILLE_PERSO));
-        } if (c.bas){
-            this.positionPerso.setY(this.positionPerso.getY()+Deplacement.deplacementPossible(this,elements,"bas",TAILLE_PERSO));
+    public void deplacer(Commande c, ListeElements elements) {
+        if (c.droite) {
+            int d = Deplacement.deplacementPossible(this, elements, "droite", TAILLE_PERSO);
+            this.positionPerso.setX(this.positionPerso.getX() + d);
+            this.getCouples()[1].setX(this.getCouples()[1].getX() + d);
+        }
+        if (c.gauche) {
+            int d = Deplacement.deplacementPossible(this, elements, "gauche", TAILLE_PERSO);
+            this.positionPerso.setX(this.positionPerso.getX() - d);
+            this.getCouples()[1].setX(this.getCouples()[1].getX() - d);
+        }
+        if (c.haut) {
+            int d = Deplacement.deplacementPossible(this, elements, "haut", TAILLE_PERSO);
+            this.positionPerso.setY(this.positionPerso.getY() - d);
+            this.getCouples()[1].setY(this.getCouples()[1].getY() - d);
+        }
+        if (c.bas) {
+            int d = Deplacement.deplacementPossible(this, elements, "bas", TAILLE_PERSO);
+            this.positionPerso.setY(this.positionPerso.getY() + d);
+            this.getCouples()[1].setY(this.getCouples()[1].getY() + d);
         }
     }
 
