@@ -1,6 +1,7 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration1;
 
-import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Contact;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Vivant;
 
 public class Deplacement {
 

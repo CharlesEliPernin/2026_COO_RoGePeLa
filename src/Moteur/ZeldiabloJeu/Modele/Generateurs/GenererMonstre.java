@@ -1,7 +1,7 @@
 package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
-import Moteur.ZeldiabloJeu.Modele.*;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.*;
 
 public class GenererMonstre {
     /**

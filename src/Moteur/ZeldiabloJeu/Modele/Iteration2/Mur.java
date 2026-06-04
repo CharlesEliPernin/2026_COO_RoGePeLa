@@ -1,11 +1,12 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration2;
 
-import Moteur.MainPerso;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
 
 /**
  * Classe Mur
  */
-public class Mur extends Element{
+public class Mur extends Element {
 
     /**
      * constructeur mur

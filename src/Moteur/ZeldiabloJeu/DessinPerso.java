@@ -1,7 +1,13 @@
 package Moteur.ZeldiabloJeu;
 
 import Moteur.MainPerso;
-import Moteur.ZeldiabloJeu.Modele.*;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Monstre;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Personnage;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Amulette;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.CasePiegee;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Depot;
 import Moteur.moteurJeu.DessinJeu;
 
 import java.awt.*;

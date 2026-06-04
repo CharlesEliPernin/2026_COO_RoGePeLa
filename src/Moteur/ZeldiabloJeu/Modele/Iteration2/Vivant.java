@@ -1,5 +1,8 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration2;
 
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.ListeElements;
 import Moteur.moteurJeu.Commande;
 
 import java.util.ArrayList;
@@ -7,7 +10,7 @@ import java.util.ArrayList;
 /**
  * classe Vivant enfant de Element represente un personnage ou un monstre
  */
-public abstract class Vivant extends Element{
+public abstract class Vivant extends Element {
     /**
      * vie, degats
      * sang permet de placer le graphique du sang lors d'une collision

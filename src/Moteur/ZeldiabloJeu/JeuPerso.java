@@ -1,11 +1,14 @@
 package Moteur.ZeldiabloJeu;
 
-import Moteur.ZeldiabloJeu.Modele.*;
 import Moteur.ZeldiabloJeu.Modele.Generateurs.*;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.ListeElements;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Monstre;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Personnage;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Amulette;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Depot;
 import Moteur.moteurJeu.Commande;
 import Moteur.moteurJeu.Jeu;
-
-import java.util.ArrayList;
 
 public class JeuPerso implements Jeu {
 

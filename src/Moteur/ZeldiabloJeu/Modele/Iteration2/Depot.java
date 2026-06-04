@@ -1,10 +1,13 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration2;
 
-public class Depot extends Objet{
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Personnage;
+
+public class Depot extends Objet {
 
     public static final int TAILLE_AMULETTE = 20;
     private boolean depose;
-    public Depot(Couple c1, Couple c2,String tag){
+    public Depot(Couple c1, Couple c2, String tag){
         super(c1,c2,tag);
         this.depose = false;
     }

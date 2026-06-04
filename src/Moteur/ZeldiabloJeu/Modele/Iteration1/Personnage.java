@@ -1,11 +1,12 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration1;
 
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Vivant;
 import Moteur.moteurJeu.Commande;
 
 /**
  * Classe personnage qui gère les coordonnées et déplacements du personnage
  */
-public class Personnage extends Vivant{
+public class Personnage extends Vivant {
     public static final Couple INITIAL = new Couple(500,360);
     private Couple positionPerso = new Couple(INITIAL.getX(),INITIAL.getY());
     public static final int TAILLE_PERSO = 20;

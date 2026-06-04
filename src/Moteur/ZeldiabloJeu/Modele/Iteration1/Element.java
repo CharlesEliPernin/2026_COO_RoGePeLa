@@ -1,4 +1,4 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration1;
 
 public abstract class Element {
     private Couple c1;

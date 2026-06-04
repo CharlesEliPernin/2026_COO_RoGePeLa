@@ -1,7 +1,11 @@
 package Moteur.ZeldiabloJeu.Modele.Generateurs;
 
 import Moteur.MainPerso;
-import Moteur.ZeldiabloJeu.Modele.*;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.ListeElements;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Personnage;
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Mur;
 
 public class GenererMurs {
     /**

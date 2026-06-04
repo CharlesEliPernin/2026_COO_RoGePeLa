@@ -1,8 +1,11 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration2;
+
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Couple;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
 
 import java.util.ArrayList;
 
-public class CasePiegee extends Element{
+public class CasePiegee extends Element {
 
     private Boolean active;
     private ArrayList<Couple> sang;

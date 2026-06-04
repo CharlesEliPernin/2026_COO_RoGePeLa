@@ -1,4 +1,8 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration2;
+
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Element;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Personnage;
+import Moteur.ZeldiabloJeu.Modele.Iteration1.Monstre;
 
 public class Contact {
     /**

@@ -1,4 +1,4 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration1;
 
 /**
  * Sert a representer un couple de coordonnées (x,y)

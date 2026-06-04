@@ -1,11 +1,12 @@
-package Moteur.ZeldiabloJeu.Modele;
+package Moteur.ZeldiabloJeu.Modele.Iteration1;
 
+import Moteur.ZeldiabloJeu.Modele.Iteration2.Vivant;
 import Moteur.moteurJeu.Commande;
 
 /**
  * monstre
  */
-public class Monstre extends Vivant{
+public class Monstre extends Vivant {
     public static final int TAILLE_MONSTRE = 20;
     private Couple positionMonstre;
     /**
