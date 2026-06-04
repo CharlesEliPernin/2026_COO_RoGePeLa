@@ -27,6 +27,7 @@ public class CasePiegee extends Element {
      */
     public void activer(){
         this.active = false;
+        // generation du sang
         for (int i = this.getCouples()[0].getX(); i<this.getCouples()[1].getX(); i++){
             for (int j = this.getCouples()[0].getY(); j<this.getCouples()[1].getY(); j++){
                 double hasard = Math.random();

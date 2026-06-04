@@ -12,6 +12,7 @@ public class GenererDepot {
 
     /**
      * methode qui permet de generer un depot ou l'amulettedoit etre deposer
+     * Meme principe que generer monstre
      * @param totalElements liste de tous les elements du jeu
      * @param j personnage
      * @return depot

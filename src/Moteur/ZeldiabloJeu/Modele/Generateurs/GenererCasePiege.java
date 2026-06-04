@@ -10,6 +10,7 @@ import Moteur.ZeldiabloJeu.Modele.Iteration2.CasePiegee;
 public class GenererCasePiege {
     /**
      * methode qui permet de generer des cases piege
+     * meme princie que generer monstre
      * @param nbCases nombre de cases piege a generer
      * @param totalElements liste de tous les elements du jeu
      * @param j personnage

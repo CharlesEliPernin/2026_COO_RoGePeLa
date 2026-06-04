@@ -25,13 +25,16 @@ public class GenererMonstre {
         for (int i = 0; i < nbMonstre; i++) {
             possible = false;
             int x1=0,y1=0,x2=0,y2=0;
+            //tant qu'on a pas trouver de coordonnées possibles
             while (! possible) {
                 possible = true;
+                // on randomize les coos
                 x1 = (int) (Math.random() * (MainPerso.WIDTH- Monstre.TAILLE_MONSTRE));
                 y1 = (int) (Math.random() * (MainPerso.HEIGHT-Monstre.TAILLE_MONSTRE));
                 x2 = x1 + Monstre.TAILLE_MONSTRE;
                 y2 = y1 + Monstre.TAILLE_MONSTRE;
 
+                // test si les coos sont possibles
                 for (Element elt : elements2.getElements()) {
                     if (elt.estDedans(x1, y1, Monstre.TAILLE_MONSTRE) || elt.estDedans(x2, y2,Monstre.TAILLE_MONSTRE) ) {
                         possible = false;
@@ -40,6 +43,7 @@ public class GenererMonstre {
                 }
             }
 
+            // creation et ajout du monstre
             Monstre m = new Monstre(new Couple(x1,y1),new Couple(x2,y2));
             elements.ajouterElement(m);
             elements2.ajouterElement(m);

@@ -19,6 +19,13 @@ public abstract class Vivant extends Element {
     private ArrayList<Couple> sang;
 
 
+    /**
+     * Constructeur
+     * @param couple1
+     * @param couple2
+     * @param vie
+     * @param degats
+     */
     public Vivant(Couple couple1, Couple couple2, int vie, int degats){
         super(couple1,couple2);
         this.vie = vie;
@@ -28,10 +35,15 @@ public abstract class Vivant extends Element {
 
     public abstract void deplacer(Commande c, ListeElements elements);
 
+    /**
+     * Subir degat qui soustrait le param à la vie du vivant
+     * @param d
+     */
     public void subirDegat(int d){
         this.vie -= d;
         if(this.vie <= 0){
             this.vie = 0;
+            // generation du sang
             for (int i = this.getCouples()[0].getX(); i<this.getCouples()[1].getX(); i++){
                 for (int j = this.getCouples()[0].getY(); j<this.getCouples()[1].getY(); j++){
                     double hasard = Math.random();
@@ -43,6 +55,10 @@ public abstract class Vivant extends Element {
         }
     }
 
+    /**
+     * guetteur pour le sang
+     * @return
+     */
     public ArrayList<Couple> getSang() {
         return sang;
     }

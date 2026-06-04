@@ -11,6 +11,7 @@ public class GenererAmulette {
 
     /**
      * methode qui permet de generer une amulette
+     * meme principe que generer monstre
      * @param totalElements liste de tous les elements du jeu
      * @param j personnage
      * @return amulette
